@@ -1,0 +1,36 @@
+[0m[[0m[0mdebug[0m] [0m[0mAcquiring lock on file /home/slawek/Dokumenty/projekty/euler2/project/target/.sbt-compilation-infos/eulerJVM-compile/.sbt-idea-lock ...[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SynthView.scala:1:27 [0m[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m1 |[0m[33mpackage[0m com.github.skac112.euler[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m  |[0m^[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m  |[0mNo class, trait or object is defined in the compilation unit.[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m  |[0mThe incremental compiler cannot record the dependency information in such case.[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m  |[0mSome errors like unused import referring to a non-existent class might not be reported.[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m2 |[0m[33mimport[0m cats.Monad[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m3 |[0m[33mimport[0m scala.Tuple.Union[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m4 |[0m[33mimport[0m scala.Tuple.*[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala:23:60 [0m[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m23 |[0m  [33moverride[0m [33mdef[0m node(nd: NodeDesignator): Option[NodeInfo] = nd [33mmatch[0m {[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m                                                            ^^[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m                                   [33mmatch[0m may not be exhaustive.[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m                                   It would fail on pattern case: _: Int[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:24:11 [0m[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m24 |[0m      [33mcase[0m id: NodeId => nodeById(id)[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m           ^[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for GraphView.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:29:11 [0m[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m29 |[0m      [33mcase[0m id: EdgeId => edgeById(id)[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m           ^[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for GraphView.this.EdgeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:102:11 [0m[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m102 |[0m      [33mcase[0m id: NodeId => id[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m           ^[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mthe type test for GraphView.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:111:11 [0m[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m111 |[0m      [33mcase[0m id: EdgeId => id[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m           ^[0m[0m
+[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mthe type test for GraphView.this.EdgeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
+[0m[[0m[33mwarn[0m] [0m[0m6 warnings found[0m
+[0m[[0m[0mdebug[0m] [0m[0mReleasing lock on file /home/slawek/Dokumenty/projekty/euler2/project/target/.sbt-compilation-infos/eulerJVM-compile/.sbt-idea-lock.[0m
