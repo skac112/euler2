@@ -28,12 +28,4 @@ object Test {
   def find[E, T <: Tuple](tup: T)(using finder: FindInTuple[E, T]): Option[E] = {
     finder.find(tup)
   }
-
-  @main
-  def main(): Unit = {
-//    val tup: Int *: String *: Boolean *: EmptyTuple = 1 *: "abc" *: true *: EmptyTuple
-//    println(find[String, Int *: String *: Boolean *: EmptyTuple](tup))
-    val gv = SampleGraphView()
-    println(gv.nodeId(gv.NodeInfo("example_id", 1)))
-  }
 }
