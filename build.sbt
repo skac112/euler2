@@ -3,7 +3,7 @@ import sbtcrossproject.CrossPlugin.autoImport.{crossProject, CrossType}
 val sharedSettings = Seq(
   name := "euler",
   version := "2.0.0-SNAPSHOT",
-  organization := "skac112",
+  organization := "com.github.skac112",
   scalaVersion := "3.3.0",
   libraryDependencies += "org.typelevel" %%% "cats-core" % "2.10.0",
   libraryDependencies += "com.lihaoyi" %%% "utest" % "0.8.2" % "test",
@@ -31,12 +31,12 @@ lazy val eulerJS = euler.js
 
 ThisBuild / organization := "com.github.skac112"
 ThisBuild / organizationName := "skac112"
-ThisBuild / organizationHomepage := Some(url("https://github.com/skac112/euler"))
+ThisBuild / organizationHomepage := Some(url("https://github.com/skac112/euler2"))
 
 ThisBuild / scmInfo := Some(
   ScmInfo(
-    url("https://github.com/skac112/euler"),
-    "scm:git:git://github.com/skac112/euler.git"
+    url("https://github.com/skac112/euler2"),
+    "scm:git:git://github.com/skac112/euler2.git"
   )
 )
 ThisBuild / developers := List(
@@ -50,7 +50,7 @@ ThisBuild / developers := List(
 
 ThisBuild / description := "Scala library for graphs (nodes connected by edges)."
 ThisBuild / licenses := List("Apache 2" -> new URL("http://www.apache.org/licenses/LICENSE-2.0.txt"))
-ThisBuild / homepage := Some(url("https://github.com/skac112/euler"))
+ThisBuild / homepage := Some(url("https://github.com/skac112/euler2"))
 
 // Remove all additional repository other than Maven Central from POM
 ThisBuild / pomIncludeRepository := { _ => false }

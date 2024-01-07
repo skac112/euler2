@@ -13,7 +13,7 @@ trait Graph [N, E, M[_]] extends GraphView[N, E, M] {
   /**
    * Returns all nodes of a graph.
    */
-  def nodes(using ev: Int <:< NodeDesignator): M[Iterable[NodeInfo]] = for {
+  def nodes(using ev: Int <:< ThisNodeDesignator): M[Iterable[ThisNodeInfo]] = for {
     nodes_m <- nodesM
     nodes_seq <- nodes_m.toSeq.sequence
   } yield nodes_seq
@@ -23,16 +23,16 @@ trait Graph [N, E, M[_]] extends GraphView[N, E, M] {
    * @param ev
    * @return
    */
-  def edges(using ev: Int <:< EdgeDesignator): M[Iterable[EdgeInfo]] = for {
+  def edges(using ev: Int <:< ThisEdgeDesignator): M[Iterable[ThisEdgeInfo]] = for {
     edges_m <- edgesM
     edges_seq <- edges_m.toSeq.sequence
   } yield edges_seq
 
-  protected def nodesM(using ev: Int <:< NodeDesignator): M[Iterable[M[NodeInfo]]] = for {
+  protected def nodesM(using ev: Int <:< ThisNodeDesignator): M[Iterable[M[ThisNodeInfo]]] = for {
     node_count <- nodeCount
   } yield (0 until node_count).view map { node(_) map { _.get} }
 
-  protected def edgesM(using ev: Int <:< EdgeDesignator): M[Iterable[M[EdgeInfo]]] = for {
+  protected def edgesM(using ev: Int <:< ThisEdgeDesignator): M[Iterable[M[ThisEdgeInfo]]] = for {
     edge_count <- edgeCount
   } yield (0 until edge_count).view map { edge(_) map { _.get} }
 }

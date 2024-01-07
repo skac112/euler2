@@ -1,21 +1,6 @@
 [0m[[0m[0mdebug[0m] [0m[0m[zinc] IncrementalCompile -----------[0m
 [0m[[0m[0mdebug[0m] [0m[0mIncrementalCompile.incrementalCompile[0m
-[0m[[0m[0mdebug[0m] [0m[0mprevious = Stamps for: 0 products, 0 sources, 0 libraries[0m
-[0m[[0m[0mdebug[0m] [0m[0mcurrent source = Set(${BASE}/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SynthView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Graph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Test.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/GraphView.scala)[0m
-[0m[[0m[0mdebug[0m] [0m[0m> initialChanges = InitialChanges(Changes(added = Set(${BASE}/shared/src/main/scala/com/github/skac112/euler/Test.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SynthView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Graph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/GraphView.scala), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())[0m
-[0m[[0m[0mdebug[0m] [0m[0mFull compilation, no sources in previous analysis.[0m
-[0m[[0m[0mdebug[0m] [0m[0mall 5 sources are invalidated[0m
-[0m[[0m[0mdebug[0m] [0m[0mInitial set of included nodes: [0m
-[0m[[0m[0mdebug[0m] [0m[0mRecompiling all sources: number of invalidated sources > 50.0% of all sources[0m
-[0m[[0m[0mdebug[0m] [0m[0mcompilation cycle 1[0m
-[0m[[0m[0minfo[0m] [0m[0mcompiling 5 Scala sources to /home/slawek/Dokumenty/projekty/euler2/js/target/scala-3.3.0/classes ...[0m
-[0m[[0m[0mdebug[0m] [0m[0mReturning already retrieved and compiled bridge: /home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-sbt-bridge/3.3.0/scala3-sbt-bridge-3.3.0.jar.[0m
-[0m[[0m[0mdebug[0m] [0m[0m[zinc] Running cached compiler 6313568e for Scala Compiler version 3.3.0[0m
-[0m[[0m[0mdebug[0m] [0m[0m[zinc] The Scala compiler is invoked with:[0m
-[0m[[0m[0mdebug[0m] [0m[0m	-scalajs[0m
-[0m[[0m[0mdebug[0m] [0m[0m	-bootclasspath[0m
-[0m[[0m[0mdebug[0m] [0m[0m	/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.0/scala3-library_3-3.3.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar[0m
-[0m[[0m[0mdebug[0m] [0m[0m	-classpath[0m
-[0m[[0m[0mdebug[0m] [0m[0m	/home/slawek/Dokumenty/projekty/euler2/js/target/scala-3.3.0/classes:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_sjs1_3/3.3.0/scala3-library_sjs1_3-3.3.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-js/scalajs-library_2.13/1.14.0/scalajs-library_2.13-1.14.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-core_sjs1_3/2.10.0/cats-core_sjs1_3-2.10.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-js/scalajs-javalib/1.14.0/scalajs-javalib-1.14.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-kernel_sjs1_3/2.10.0/cats-kernel_sjs1_3-2.10.0.jar[0m
-[0m[[0m[0mdebug[0m] [0m[0mScala compilation took 24.967650466 s[0m
-[0m[[0m[0minfo[0m] [0m[0mdone compiling[0m
+[0m[[0m[0mdebug[0m] [0m[0mprevious = Stamps for: 22 products, 7 sources, 3 libraries[0m
+[0m[[0m[0mdebug[0m] [0m[0mcurrent source = Set(${BASE}/shared/src/main/scala/com/github/skac112/euler/Main.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SynthView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Graph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Test.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/GraphView.scala)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> initialChanges = InitialChanges(Changes(added = Set(), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())[0m
+[0m[[0m[0mdebug[0m] [0m[0mNo changes[0m

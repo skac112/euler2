@@ -2,10 +2,10 @@
 hs_err_pid*
 
 target/**
-/build/
-/dist/
+/build/**
+/dist/**
 **/.bloop/
-/.bsp/
-/.idea/
-/.metals/
-/.vscode/
+/.bsp/**
+/.idea/**
+/.metals/**
+/.vscode/**
