@@ -1,7 +1,6 @@
 package com.github.skac112.euler
 
 import cats.{Id, Monad}
-import com.github.skac112.euler.GraphView.NEIGHBOR_SIDE_BOTH
 
 case class SampleGraphView() extends GraphView[Int, Int, Id] {
   import GraphView._
@@ -9,9 +8,8 @@ case class SampleGraphView() extends GraphView[Int, Int, Id] {
 
   override type NodeId = String
   override type EdgeId = String
-//  override type NodeDesignator = NodeInfo|NodeId
-//  override type EdgeDesignator = EdgeInfo|EdgeId
-  override def edges(nd: ThisNodeDesignator, direction: Int = NEIGHBOR_SIDE_BOTH): Set[ThisEdgeInfo] = Set()
+
+  override def edges(nd: ThisNodeDesignator, direction: Direction = Direction.BIDIRECT): Set[ThisEdgeInfo] = Set()
 
 //  override def nodeById(id: NodeId): Option[NodeInfo] = None
   override def edgeById(id: EdgeId): Option[ThisEdgeInfo] = None

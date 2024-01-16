@@ -25,7 +25,7 @@ object AbstractGraphTraverserTest extends TestSuite {
   val empty_g = new skac.euler.impl.fastindex.immutable.Graph[Int, String]()
 
   override def tests = Tests {
-    'GraphTraverser - {
+    "GraphTraverser" - {
 //      val node_add_fun = (ni: gt.ThisNodeInfo, stim: Any, gv: gt.ThisGraphView, t: gt.ThisTraverser, rg: gt.ThisGraphView) => {
 //        val es_list = gv.edges(ni).toSeq map {ei => (ei.ID.eid, null)}
 //        val e_prop = EPropagation[Any](es_list, Nil)

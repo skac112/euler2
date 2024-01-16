@@ -1,2 +1,90 @@
 [0m[[0m[0mdebug[0m] [0m[0mCreated transactional ClassFileManager with tempDir = /home/slawek/Dokumenty/projekty/euler2/js/target/scala-3.3.0/classes.bak[0m
+[0m[[0m[0mdebug[0m] [0m[0mAbout to delete class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0mWe backup class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0mRegistering generated classes:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Direction$$anon$1.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Snake$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Direction.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Direction$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Snake.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Direction$$anon$1.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$EdgeInfo$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Snake$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	SampleGraphView.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$NodeInfo$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Direction.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Direction$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	GraphView$Snake.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0mAbout to delete class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Graph.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Graph.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0mWe backup class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Graph.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Graph.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0mRegistering generated classes:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Graph.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct$.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	AbstractGraph$NodeStruct.tasty[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Graph.tasty[0m
 [0m[[0m[0mdebug[0m] [0m[0mRemoving the temporary directory used for backing up class files: /home/slawek/Dokumenty/projekty/euler2/js/target/scala-3.3.0/classes.bak[0m

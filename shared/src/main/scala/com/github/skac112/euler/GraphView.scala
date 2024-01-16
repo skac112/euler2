@@ -5,9 +5,7 @@ import cats.implicits._
 import scala.collection.generic._
 
 object GraphView {
-  val NEIGHBOR_SIDE_FORWARD = 0
-  val NEIGHBOR_SIDE_BACKWARD = 1
-  val NEIGHBOR_SIDE_BOTH = 2
+  enum Direction { case FORWARD, BACKWARD, BIDIRECT }
 
   case class NodeInfo[NI, N](id: NI, data: N) extends Equals {
     def canEqual(other: Any) = {
@@ -45,13 +43,16 @@ object GraphView {
     }
   }
 
-  type NodeDesignator[N, NI] = NI | NodeInfo[NI, N] | Int
-  type EdgeDesignator[E, EI, NI] = EI | EdgeInfo[EI, E, NI] | Int
+  case class Snake[EI, E, NI, N](edge: EdgeInfo[EI, E, NI], node: NodeInfo[NI, N])
+
+  type NodeDesignator[N, NI] = N | NI | NodeInfo[NI, N] | Int | (NodeInfo[NI, N] => Boolean)
+  type EdgeDesignator[E, EI, NI] = E | EI | EdgeInfo[EI, E, NI] | Int | (EdgeInfo[EI, E, NI] => Boolean)
 }
 
 trait GraphView[N, E, M[_]] {
   implicit def m: Monad[M]
   import GraphView._
+  import GraphView.Direction._
   type NodeId
   type EdgeId
   type ThisNodeDesignator = NodeDesignator[N, NodeId]
@@ -60,14 +61,12 @@ trait GraphView[N, E, M[_]] {
   type ThisEdgeInfo = EdgeInfo[EdgeId, E, NodeId]
 
   def node(nd: ThisNodeDesignator): M[Option[ThisNodeInfo]] = nd match
-//      case ni @ NodeInfo(_, _) => impPure(Some(ni))
       case id: NodeId => nodeById(id)
-      case idx: Int => throw Exception("Cannot get node by index in GraphView")
+      case unknown_des @ _  => throw Exception(s"Cannot get node by this designator ($unknown_des)")
 
   def edge(ed: ThisEdgeDesignator): M[Option[ThisEdgeInfo]] = ed match
-//      case ei @ EdgeInfo(_, _, _, _) => impPure(Some(ei))
       case id: EdgeId => edgeById(id)
-      case idx: Int => throw Exception("Cannot get edge by index in GraphView")
+      case unknown_des @ _ => throw Exception("Cannot get edge by index in GraphView ($unknown_des)")
 
   def nodeById(nid: NodeId): M[Option[ThisNodeInfo]]
 
@@ -81,11 +80,13 @@ trait GraphView[N, E, M[_]] {
    * @param Direction
    * @return Set of edges of node.
    */
-  def edges(nd: ThisNodeDesignator, direction: Int = NEIGHBOR_SIDE_BOTH): M[Set[ThisEdgeInfo]]
+  def edges(nd: ThisNodeDesignator, direction: Direction): M[Set[ThisEdgeInfo]]
 
-  def inEdges(nd: ThisNodeDesignator): M[Set[ThisEdgeInfo]] = edges(nd, NEIGHBOR_SIDE_BACKWARD)
+  def inEdges(nd: ThisNodeDesignator): M[Set[ThisEdgeInfo]] = edges(nd, BACKWARD)
 
-  def outEdges(nd: ThisNodeDesignator): M[Set[ThisEdgeInfo]] = edges(nd, NEIGHBOR_SIDE_FORWARD)
+  def outEdges(nd: ThisNodeDesignator): M[Set[ThisEdgeInfo]] = edges(nd, FORWARD)
+
+  def snakes(nd: ThisNodeDesignator, direction: Direction = BIDIRECT): M[Set[ThisEdgeInfo]] = edges(nd, BIDIRECT)
 
   private def edgeIsBetween(
                              ed: ThisEdgeDesignator,

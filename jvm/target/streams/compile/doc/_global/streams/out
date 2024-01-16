@@ -6,7 +6,7 @@
 [0m[[0m[0mdebug[0m] [0m[0m	-project[0m
 [0m[[0m[0mdebug[0m] [0m[0m	euler[0m
 [0m[[0m[0mdebug[0m] [0m[0m	-bootclasspath[0m
-[0m[[0m[0mdebug[0m] [0m[0m	/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.0/scala3-library_3-3.3.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar[0m
+[0m[[0m[0mdebug[0m] [0m[0m	/home/slawek/miniconda2/jre/lib/resources.jar:/home/slawek/miniconda2/jre/lib/rt.jar:/home/slawek/miniconda2/jre/lib/sunrsasign.jar:/home/slawek/miniconda2/jre/lib/jsse.jar:/home/slawek/miniconda2/jre/lib/jce.jar:/home/slawek/miniconda2/jre/lib/charsets.jar:/home/slawek/miniconda2/jre/lib/jfr.jar:/home/slawek/miniconda2/jre/classes:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.0/scala3-library_3-3.3.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar[0m
 [0m[[0m[0mdebug[0m] [0m[0m	-classpath[0m
 [0m[[0m[0mdebug[0m] [0m[0m	/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-core_3/2.10.0/cats-core_3-2.10.0.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalactic/scalactic_3/3.2.17/scalactic_3-3.2.17.jar:/home/slawek/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-kernel_3/2.10.0/cats-kernel_3-2.10.0.jar[0m
 [0m[[0m[0mdebug[0m] [0m[0m	/home/slawek/Dokumenty/projekty/euler2/jvm/target/scala-3.3.0/classes/com/github/skac112/euler/Graph.tasty[0m
