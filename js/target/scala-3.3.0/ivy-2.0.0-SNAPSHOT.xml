@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ivy-module version="2.0" xmlns:e="http://ant.apache.org/ivy/extra">
-  <info organisation="com.github.skac112" module="euler_sjs1_3" revision="2.0.0-SNAPSHOT" status="integration" publication="20240114124356">
+  <info organisation="com.github.skac112" module="euler_sjs1_3" revision="2.0.0-SNAPSHOT" status="integration" publication="20240203160704">
     <description homepage="https://github.com/skac112/euler2">Scala library for graphs (nodes connected by edges).</description>
   </info>
   <configurations>

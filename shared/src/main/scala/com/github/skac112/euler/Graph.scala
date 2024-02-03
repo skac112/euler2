@@ -5,6 +5,11 @@ import cats.implicits.*
 
 import scala.language.postfixOps
 
+type GraphAux[N, E, NI, EI, M[_]] = Graph[N, E, M] {
+  type NodeId = NI
+  type EdgeId = EI
+}
+
 /**
  * Graph - a graph view with finite node and edges which can be repeatably enumarated.
  * @tparam N

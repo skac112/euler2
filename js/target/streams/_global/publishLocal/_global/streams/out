@@ -1,7 +1,7 @@
-[0m[[0m[0minfo[0m] [0m[0m:: delivering :: com.github.skac112#euler_sjs1_3;2.0.0-SNAPSHOT :: 2.0.0-SNAPSHOT :: integration :: Sun Jan 14 12:43:56 CET 2024[0m
-[0m[[0m[0mdebug[0m] [0m[0m	options = status=integration pubdate=Sun Jan 14 12:43:56 CET 2024 validate=true resolveDynamicRevisions=true merge=true resolveId=null pubBranch=null[0m
+[0m[[0m[0minfo[0m] [0m[0m:: delivering :: com.github.skac112#euler_sjs1_3;2.0.0-SNAPSHOT :: 2.0.0-SNAPSHOT :: integration :: Sat Feb 03 16:07:04 CET 2024[0m
+[0m[[0m[0mdebug[0m] [0m[0m	options = status=integration pubdate=Sat Feb 03 16:07:04 CET 2024 validate=true resolveDynamicRevisions=true merge=true resolveId=null pubBranch=null[0m
 [0m[[0m[0minfo[0m] [0m[0m	delivering ivy file to /home/slawek/Dokumenty/projekty/euler2/js/target/scala-3.3.0/ivy-2.0.0-SNAPSHOT.xml[0m
-[0m[[0m[0mdebug[0m] [0m[0m	deliver done (14ms)[0m
+[0m[[0m[0mdebug[0m] [0m[0m	deliver done (17ms)[0m
 [0m[[0m[0mdebug[0m] [0m[0mlocal do not support transaction. ivy pattern does not use revision as a directory[0m
 [0m[[0m[0minfo[0m] [0m[0m	published euler_sjs1_3 to /home/slawek/.ivy2/local/com.github.skac112/euler_sjs1_3/2.0.0-SNAPSHOT/poms/euler_sjs1_3.pom[0m
 [0m[[0m[0minfo[0m] [0m[0m	published euler_sjs1_3 to /home/slawek/.ivy2/local/com.github.skac112/euler_sjs1_3/2.0.0-SNAPSHOT/jars/euler_sjs1_3.jar[0m

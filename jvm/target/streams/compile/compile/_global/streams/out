@@ -1,36 +1,3 @@
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SynthView.scala:1:27 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m1 |[0m[33mpackage[0m com.github.skac112.euler[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m  |[0m^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m  |[0mNo class, trait or object is defined in the compilation unit.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m  |[0mThe incremental compiler cannot record the dependency information in such case.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m  |[0mSome errors like unused import referring to a non-existent class might not be reported.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m2 |[0m[33mimport[0m cats.Monad[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m3 |[0m[33mimport[0m scala.Tuple.Union[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m4 |[0m[33mimport[0m scala.Tuple.*[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:105:21 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m105 |[0m    [33mval[0m [36mid[0m: [35mNodeId[0m = nd [33mmatch[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m                     ^^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mIt would fail on pattern case: _: N, _: Function1[GraphView.NodeInfo[NodeId,N],Boolean][0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:114:21 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m114 |[0m    [33mval[0m [36mid[0m: [35mEdgeId[0m = ed [33mmatch[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m                     ^^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mIt would fail on pattern case: _: E, _: Function1[GraphView.EdgeInfo[EdgeId,E,NodeId],Boolean][0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala:22:68 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m22 |[0m  [33moverride[0m [33mdef[0m node(nd: ThisNodeDesignator): Option[ThisNodeInfo] = nd [33mmatch[0m {[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m                                                                    ^^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mIt would fail on pattern case: _: Int, _: Function1[GraphView.NodeInfo[NodeId,Int],Boolean][0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala:20:51 [0m[0m[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m20 |[0m  [33moverride[0m [33mdef[0m node(nodeDes: ThisNodeDesignator) = nodeDes [33mmatch[0m {[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m                                                   ^^^^^^^[0m[0m
@@ -39,51 +6,6 @@
 [0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mIt would fail on pattern case: _: ND, _: Function1[GraphView.NodeInfo[NodeId,ND],Boolean][0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:64:11 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m64 |[0m      [33mcase[0m id: NodeId => nodeById(id)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m           ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for GraphView.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:68:11 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m68 |[0m      [33mcase[0m id: EdgeId => edgeById(id)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m           ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for GraphView.this.EdgeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:106:24 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m106 |[0m      [33mcase[0m ThisNodeInfo(id: NodeId, _) => id[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m                        ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mthe type test for GraphView.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:108:11 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m108 |[0m      [33mcase[0m id: NodeId => id[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m           ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mthe type test for GraphView.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:115:20 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m115 |[0m      [33mcase[0m EdgeInfo(id: EdgeId, _, _, _) => id[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m                    ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mthe type test for GraphView.this.EdgeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:117:11 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m117 |[0m      [33mcase[0m id: EdgeId => id[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m    |[0m           ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m    |[0mthe type test for GraphView.this.EdgeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:12:6 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m12 |[0m      other.isInstanceOf[[35mNodeInfo[0m[[35mNI[0m, [35mN[0m]][0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m      ^^^^^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for com.github.skac112.euler.GraphView.NodeInfo[NI, N] cannot be checked at runtime because its type arguments can't be determined from Any[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:17:13 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m17 |[0m        [33mcase[0m that: NodeInfo[NI, N] => that.canEqual(NodeInfo.[33mthis[0m) && id == that.id && data == that.data[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m             ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for com.github.skac112.euler.GraphView.NodeInfo[NI, N] cannot be checked at runtime because its type arguments can't be determined from Any[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:30:6 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m30 |[0m      other.isInstanceOf[[35mEdgeInfo[0m[[35mEI[0m, [35mE[0m, [35mNI[0m]][0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m      ^^^^^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for com.github.skac112.euler.GraphView.EdgeInfo[EI, E, NI] cannot be checked at runtime because its type arguments can't be determined from Any[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala:35:13 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m35 |[0m        [33mcase[0m that: EdgeInfo[EI, E, NI] => that.canEqual(EdgeInfo.[33mthis[0m) && id == that.id && data == that.data[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m             ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for com.github.skac112.euler.GraphView.EdgeInfo[EI, E, NI] cannot be checked at runtime because its type arguments can't be determined from Any[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala:24:9 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m24 |[0m    [33mcase[0m nd: ThisNodeInfo => nodeById(nd.id)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m         ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for SampleGraphView.this.ThisNodeInfo cannot be checked at runtime because its type arguments can't be determined from com.github.skac112.euler.GraphView.NodeInfo[SampleGraphView.this.NodeId, Int] =>[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m   Boolean[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala:22:9 [0m[0m[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m22 |[0m    [33mcase[0m ni: ThisNodeInfo => Some(ni)[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m         ^[0m[0m
@@ -92,4 +14,4 @@
 [0m[[0m[33mwarn[0m] [0m[0m[33m23 |[0m    [33mcase[0m n_id: NodeId => Nodes map { _.nodeInfo } find { _.id == n_id }[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m         ^[0m[0m
 [0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for AbstractGraph.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0m18 warnings found[0m
+[0m[[0m[33mwarn[0m] [0m[0mthree warnings found[0m

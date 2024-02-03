@@ -49,6 +49,11 @@ object GraphView {
   type EdgeDesignator[E, EI, NI] = E | EI | EdgeInfo[EI, E, NI] | Int | (EdgeInfo[EI, E, NI] => Boolean)
 }
 
+type GraphViewAux[N, E, NI, EI, M[_]] = GraphView[N, E, M] {
+  type NodeId = NI
+  type EdgeId = EI
+}
+
 trait GraphView[N, E, M[_]] {
   implicit def m: Monad[M]
   import GraphView._
@@ -86,7 +91,7 @@ trait GraphView[N, E, M[_]] {
 
   def outEdges(nd: ThisNodeDesignator): M[Set[ThisEdgeInfo]] = edges(nd, FORWARD)
 
-  def snakes(nd: ThisNodeDesignator, direction: Direction = BIDIRECT): M[Set[ThisEdgeInfo]] = edges(nd, BIDIRECT)
+  def snakes(nd: ThisNodeDesignator, direction: Direction = BIDIRECT): M[Set[ThisEdgeInfo]] = ???
 
   private def edgeIsBetween(
                              ed: ThisEdgeDesignator,
