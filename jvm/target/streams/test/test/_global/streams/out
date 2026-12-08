@@ -1,0 +1,4 @@
+[debug] Running TaskDef(com.github.skac112.euler.traverse.focus.FocusGraphTest, utest.runner.Fingerprint$@4e150994, false, [SuiteSelector])
+[info] Tests: 12, Passed: 12, Failed: 0
+[debug] Passed tests:
+[debug] 	com.github.skac112.euler.traverse.focus.FocusGraphTest

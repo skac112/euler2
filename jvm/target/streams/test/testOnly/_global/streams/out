@@ -1,0 +1,5 @@
+[debug] Running TaskDef(com.github.skac112.euler.traverse.focus.FocusGraphTest, utest.runner.Fingerprint$@7823c528, false, [SuiteSelector])
+[info] Tests: 10, Passed: 7, Failed: 3
+[error] Failed tests:
+[error] 	com.github.skac112.euler.traverse.focus.FocusGraphTest
+[error] (eulerJVM / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful

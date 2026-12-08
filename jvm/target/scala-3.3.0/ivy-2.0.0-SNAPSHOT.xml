@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ivy-module version="2.0" xmlns:e="http://ant.apache.org/ivy/extra">
-  <info organisation="com.github.skac112" module="euler_3" revision="2.0.0-SNAPSHOT" status="integration" publication="20240203160704">
+  <info organisation="com.github.skac112" module="euler_3" revision="2.0.0-SNAPSHOT" status="integration" publication="20260221021258">
     <description homepage="https://github.com/skac112/euler2">Scala library for graphs (nodes connected by edges).</description>
   </info>
   <configurations>
@@ -13,6 +13,7 @@
     <conf name="optional" visibility="public" description=""/>
     <conf name="compile" visibility="public" description=""/>
     <conf extends="test,optional,provided" name="test-internal" visibility="public" description=""/>
+    <conf name="scala-repl-tool" visibility="public" description=""/>
     <conf name="scala-tool" visibility="public" description=""/>
     <conf name="scala-doc-tool" visibility="public" description=""/>
     <conf name="sources" visibility="public" description=""/>
@@ -28,10 +29,10 @@
   <dependencies>
     <dependency org="org.scala-lang" name="scala3-compiler_3" rev="3.3.0" conf="scala-tool->default(compile)"> </dependency>
     <dependency org="org.scala-lang" name="scaladoc_3" rev="3.3.0" conf="scala-doc-tool->default(compile)"> </dependency>
-    <dependency org="org.scala-lang" name="scala3-library_3" rev="3.3.0" conf="compile->default(compile)"> </dependency>
-    <dependency org="org.typelevel" name="cats-core_3" rev="2.10.0" conf="compile->default(compile)"> </dependency>
-    <dependency org="com.lihaoyi" name="utest_3" rev="0.8.2" conf="test->default(compile)"> </dependency>
-    <dependency org="org.scalactic" name="scalactic_3" rev="3.2.17" conf="compile->default(compile)"> </dependency>
-    <dependency org="org.scalatest" name="scalatest_3" rev="3.2.17" conf="test->default(compile)"> </dependency>
+    <dependency org="org.scala-lang" name="scala3-library_3" rev="3.3.0" conf="compile->default(runtime)"> </dependency>
+    <dependency org="org.typelevel" name="cats-core_3" rev="2.10.0" conf="compile->default(runtime)"> </dependency>
+    <dependency org="com.lihaoyi" name="utest_3" rev="0.8.2" conf="test->default(runtime)"> </dependency>
+    <dependency org="org.scalactic" name="scalactic_3" rev="3.2.17" conf="compile->default(runtime)"> </dependency>
+    <dependency org="org.scalatest" name="scalatest_3" rev="3.2.17" conf="test->default(runtime)"> </dependency>
   </dependencies>
 </ivy-module>

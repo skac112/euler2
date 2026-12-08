@@ -1,17 +1,1 @@
-[0m[[0m[0mdebug[0m] [0m[0mPackaging /home/slawek/Dokumenty/projekty/euler2/js/target/scala-3.3.0/euler_sjs1_3-2.0.0-SNAPSHOT-sources.jar ...[0m
-[0m[[0m[0mdebug[0m] [0m[0mInput file mappings:[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/GraphView.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/GraphView.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/SampleGraphView.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/Test.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/Test.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/Main.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/Main.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/Graph.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/Graph.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/SynthView.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/SynthView.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0m	  /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala[0m
-[0m[[0m[0mdebug[0m] [0m[0mDone packaging.[0m
+[0m[[0m[0mdebug[0m] [0m[0mJar uptodate: /home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/euler_sjs1_3-2.0.0-SNAPSHOT-sources.jar[0m

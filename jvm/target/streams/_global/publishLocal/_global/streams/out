@@ -1,10 +1,10 @@
-[0m[[0m[0minfo[0m] [0m[0m:: delivering :: com.github.skac112#euler_3;2.0.0-SNAPSHOT :: 2.0.0-SNAPSHOT :: integration :: Sat Feb 03 16:07:04 CET 2024[0m
-[0m[[0m[0mdebug[0m] [0m[0m	options = status=integration pubdate=Sat Feb 03 16:07:04 CET 2024 validate=true resolveDynamicRevisions=true merge=true resolveId=null pubBranch=null[0m
-[0m[[0m[0minfo[0m] [0m[0m	delivering ivy file to /home/slawek/Dokumenty/projekty/euler2/jvm/target/scala-3.3.0/ivy-2.0.0-SNAPSHOT.xml[0m
-[0m[[0m[0mdebug[0m] [0m[0m	deliver done (18ms)[0m
+[0m[[0m[0minfo[0m] [0m[0m:: delivering :: com.github.skac112#euler_3;2.0.0-SNAPSHOT :: 2.0.0-SNAPSHOT :: integration :: Sat Feb 21 02:12:58 CET 2026[0m
+[0m[[0m[0mdebug[0m] [0m[0m	options = status=integration pubdate=Sat Feb 21 02:12:58 CET 2026 validate=true resolveDynamicRevisions=true merge=true resolveId=null pubBranch=null[0m
+[0m[[0m[0minfo[0m] [0m[0m	delivering ivy file to /home/skac/Dokumenty/projekty/euler2/jvm/target/scala-3.3.0/ivy-2.0.0-SNAPSHOT.xml[0m
+[0m[[0m[0mdebug[0m] [0m[0m	deliver done (4ms)[0m
 [0m[[0m[0mdebug[0m] [0m[0mlocal do not support transaction. ivy pattern does not use revision as a directory[0m
-[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/slawek/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/poms/euler_3.pom[0m
-[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/slawek/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/jars/euler_3.jar[0m
-[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/slawek/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/srcs/euler_3-sources.jar[0m
-[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/slawek/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/docs/euler_3-javadoc.jar[0m
-[0m[[0m[0minfo[0m] [0m[0m	published ivy to /home/slawek/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/ivys/ivy.xml[0m
+[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/skac/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/poms/euler_3.pom[0m
+[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/skac/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/jars/euler_3.jar[0m
+[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/skac/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/srcs/euler_3-sources.jar[0m
+[0m[[0m[0minfo[0m] [0m[0m	published euler_3 to /home/skac/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/docs/euler_3-javadoc.jar[0m
+[0m[[0m[0minfo[0m] [0m[0m	published ivy to /home/skac/.ivy2/local/com.github.skac112/euler_3/2.0.0-SNAPSHOT/ivys/ivy.xml[0m

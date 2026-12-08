@@ -55,7 +55,7 @@ type GraphViewAux[N, E, NI, EI, M[_]] = GraphView[N, E, M] {
 }
 
 trait GraphView[N, E, M[_]] {
-  implicit def m: Monad[M]
+  given m: Monad[M]
   import GraphView._
   import GraphView.Direction._
   type NodeId

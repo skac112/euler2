@@ -1,8 +1,10 @@
 import sbtcrossproject.CrossPlugin.autoImport.{crossProject, CrossType}
 
+ThisBuild / scalaVersion := "3.3.0"
+
 val sharedSettings = Seq(
   name := "euler",
-  version := "2.0.0-SNAPSHOT",
+  version := "2.1.0-SNAPSHOT",
   organization := "com.github.skac112",
   scalaVersion := "3.3.0",
   libraryDependencies += "org.typelevel" %%% "cats-core" % "2.10.0",

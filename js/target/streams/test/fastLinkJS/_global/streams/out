@@ -1,0 +1,24 @@
+[info] Fast optimizing /home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/euler-test-fastopt
+[debug] Linker: Compute reachability: 394328 us
+[debug] Linker: Assemble LinkedClasses: 23236 us
+[debug] Linker: 437965 us
+[debug] Optimizer: Batch mode: true
+[debug] Optimizer: Incremental part: 87363 us
+[debug] Optimizer: Optimizing 11111 methods.
+[debug] Optimizer: Optimizer part: 581312 us
+[debug] Optimizer: 694574 us
+[debug] Refiner: Compute reachability: 99628 us
+[debug] Refiner: Assemble LinkedClasses: 11896 us
+[debug] Refiner: 113370 us
+[debug] Module Splitter: Calculate Dependency Info: 2066 us
+[debug] Module Splitter: Analyze Modules: 561 us
+[debug] Module Splitter: Assemble Modules: 4223 us
+[debug] Module Splitter: 7564 us
+[debug] Emitter: Generate Classes: 469816 us
+[debug] Emitter: Write trees: 18984 us
+[debug] Emitter: Class tree cache stats: reused: 0 -- invalidated: 1605
+[debug] Emitter: Method tree cache stats: reused: 0 -- invalidated: 6275
+[debug] Emitter: 515604 us
+[debug] BasicBackend: Write result: 185498 us
+[debug] BasicBackend: total top-level trees: 14719; re-computed: 14719
+[debug] BasicBackend: total modules: 1; re-written: 1

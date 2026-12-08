@@ -1,6 +1,6 @@
-[0m[[0m[0mdebug[0m] [0m[0m[zinc] IncrementalCompile -----------[0m
-[0m[[0m[0mdebug[0m] [0m[0mIncrementalCompile.incrementalCompile[0m
-[0m[[0m[0mdebug[0m] [0m[0mprevious = Stamps for: 31 products, 7 sources, 3 libraries[0m
-[0m[[0m[0mdebug[0m] [0m[0mcurrent source = Set(${BASE}/shared/src/main/scala/com/github/skac112/euler/Main.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SynthView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Graph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Test.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/GraphView.scala)[0m
-[0m[[0m[0mdebug[0m] [0m[0m> initialChanges = InitialChanges(Changes(added = Set(), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())[0m
-[0m[[0m[0mdebug[0m] [0m[0mNo changes[0m
+[debug] [zinc] IncrementalCompile -----------
+[debug] IncrementalCompile.incrementalCompile
+[debug] previous = Stamps for: 54 products, 9 sources, 4 libraries
+[debug] current source = Set(${BASE}/shared/src/main/scala/com/github/skac112/euler/Main.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SampleGraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/SynthView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/WeightedGraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Graph.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/Test.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/GraphView.scala, ${BASE}/shared/src/main/scala/com/github/skac112/euler/traverse/focus/FocusGraph.scala)
+[debug] > initialChanges = InitialChanges(Changes(added = Set(), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())
+[debug] No changes

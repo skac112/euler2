@@ -13,6 +13,7 @@
     <conf name="optional" visibility="public" description=""/>
     <conf name="compile" visibility="public" description=""/>
     <conf extends="test,optional,provided" name="test-internal" visibility="public" description=""/>
+    <conf name="scala-repl-tool" visibility="public" description=""/>
     <conf name="scala-tool" visibility="public" description=""/>
     <conf name="scala-doc-tool" visibility="public" description=""/>
     <conf name="sources" visibility="public" description=""/>
@@ -28,10 +29,10 @@
   <dependencies>
     <dependency org="org.scala-lang" name="scala3-compiler_3" rev="3.3.0" conf="scala-tool-&gt;default(compile)"> </dependency>
     <dependency org="org.scala-lang" name="scaladoc_3" rev="3.3.0" conf="scala-doc-tool-&gt;default(compile)"> </dependency>
-    <dependency org="org.scala-lang" name="scala3-library_3" rev="3.3.0" conf="compile-&gt;default(compile)"> </dependency>
-    <dependency org="org.typelevel" name="cats-core_3" rev="2.10.0" conf="compile-&gt;default(compile)"> </dependency>
-    <dependency org="com.lihaoyi" name="utest_3" rev="0.8.2" conf="test-&gt;default(compile)"> </dependency>
-    <dependency org="org.scalactic" name="scalactic_3" rev="3.2.17" conf="compile-&gt;default(compile)"> </dependency>
-    <dependency org="org.scalatest" name="scalatest_3" rev="3.2.17" conf="test-&gt;default(compile)"> </dependency>
+    <dependency org="org.scala-lang" name="scala3-library_3" rev="3.3.0" conf="compile-&gt;default(runtime)"> </dependency>
+    <dependency org="org.typelevel" name="cats-core_3" rev="2.10.0" conf="compile-&gt;default(runtime)"> </dependency>
+    <dependency org="com.lihaoyi" name="utest_3" rev="0.8.2" conf="test-&gt;default(runtime)"> </dependency>
+    <dependency org="org.scalactic" name="scalactic_3" rev="3.2.17" conf="compile-&gt;default(runtime)"> </dependency>
+    <dependency org="org.scalatest" name="scalatest_3" rev="3.2.17" conf="test-&gt;default(runtime)"> </dependency>
   </dependencies>
 </ivy-module>

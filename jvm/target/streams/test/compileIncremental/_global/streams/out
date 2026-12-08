@@ -1,0 +1,58 @@
+[debug] [zinc] IncrementalCompile -----------
+[debug] IncrementalCompile.incrementalCompile
+[debug] previous = Stamps for: 4 products, 2 sources, 4 libraries
+[debug] current source = Set(${BASE}/shared/src/test/scala/ReadmeExampleCheck.scala, ${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/TestWeightedGraphView.scala, ${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/FocusGraphTest.scala)
+[debug] > initialChanges = InitialChanges(Changes(added = Set(${BASE}/shared/src/test/scala/ReadmeExampleCheck.scala), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())
+[debug] 
+[debug] Initial source changes:
+[debug] 	removed: Set()
+[debug] 	added: Set(${BASE}/shared/src/test/scala/ReadmeExampleCheck.scala)
+[debug] 	modified: Set()
+[debug] Invalidated products: Set()
+[debug] External API changes: API Changes: Set()
+[debug] Modified binary dependencies: Set()
+[debug] Initial directly invalidated classes: Set()
+[debug] Sources indirectly invalidated by:
+[debug] 	product: Set()
+[debug] 	binary dep: Set()
+[debug] 	external source: Set()
+[debug] All initially invalidated classes: Set()
+[debug] All initially invalidated sources:Set(${BASE}/shared/src/test/scala/ReadmeExampleCheck.scala)
+[debug] Initial set of included nodes: 
+[debug] compilation cycle 1
+[info] compiling 1 Scala source to /home/skac/Dokumenty/projekty/euler2/jvm/target/scala-3.3.0/test-classes ...
+[debug] Returning already retrieved and compiled bridge: /home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-sbt-bridge/3.3.0/scala3-sbt-bridge-3.3.0.jar.
+[debug] [zinc] Running cached compiler 685bb5c8 for Scala Compiler version 3.3.0
+[debug] [zinc] The Scala compiler is invoked with:
+[debug] 	-classpath
+[debug] 	/home/skac/Dokumenty/projekty/euler2/jvm/target/scala-3.3.0/test-classes:/home/skac/Dokumenty/projekty/euler2/jvm/target/scala-3.3.0/classes:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.3.0/scala3-library_3-3.3.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-core_3/2.10.0/cats-core_3-2.10.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/com/lihaoyi/utest_3/0.8.2/utest_3-0.8.2.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalactic/scalactic_3/3.2.17/scalactic_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest_3/3.2.17/scalatest_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-kernel_3/2.10.0/cats-kernel_3-2.10.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-sbt/test-interface/1.0/test-interface-1.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-core_3/3.2.17/scalatest-core_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-featurespec_3/3.2.17/scalatest-featurespec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-flatspec_3/3.2.17/scalatest-flatspec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-freespec_3/3.2.17/scalatest-freespec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-funsuite_3/3.2.17/scalatest-funsuite_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-funspec_3/3.2.17/scalatest-funspec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-propspec_3/3.2.17/scalatest-propspec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-refspec_3/3.2.17/scalatest-refspec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-wordspec_3/3.2.17/scalatest-wordspec_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-diagrams_3/3.2.17/scalatest-diagrams_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-matchers-core_3/3.2.17/scalatest-matchers-core_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-shouldmatchers_3/3.2.17/scalatest-shouldmatchers_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-mustmatchers_3/3.2.17/scalatest-mustmatchers_3-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scalatest/scalatest-compatible/3.2.17/scalatest-compatible-3.2.17.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/modules/scala-xml_3/2.1.0/scala-xml_3-2.1.0.jar
+[debug] Scala compilation took 2.163527821 s
+[info] done compiling
+[debug] Invalidating (transitively) by inheritance from ReadmeExampleCheck$.MapGraph...
+[debug] Initial set of included nodes: ReadmeExampleCheck$.MapGraph
+[debug] Invalidated by transitive inheritance dependency: Set(ReadmeExampleCheck$.MapGraph)
+[debug] Change NamesChange(ReadmeExampleCheck$.MapGraph,ModifiedNames(changes = UsedName(MapGraph;init;,[Default]), UsedName(ThisNodeInfo,[Default]), UsedName(MapGraph,[Default]), UsedName(snakes$default$2,[Default]), UsedName(MirroredMonoType,[Default]), UsedName($isInstanceOf,[Default]), UsedName(##,[Default]), UsedName(_1,[Default]), UsedName(EdgeId,[Default]), UsedName(edgeId,[Default]), UsedName(Object;init;,[Default]), UsedName(unwrappedEdgeId,[Default]), UsedName(edge,[Default]), UsedName(ThisEdgeInfo,[Default]), UsedName(snakes,[Default]), UsedName(isInstanceOf,[Default]), UsedName(unwrappedNodeId,[Default]), UsedName(copy,[Default]), UsedName(Serializable;init;,[Default]), UsedName(apply,[Default]), UsedName(inEdges,[Default]), UsedName(productElementName,[Default]), UsedName(==,[Default]), UsedName(eq,[Default]), UsedName(synchronized,[Default]), UsedName(impPure,[Default]), UsedName(edges,[Default]), UsedName(nodeById,[Default]), UsedName(copy$default$1,[Default]), UsedName(Mirror;init;,[Default]), UsedName(!=,[Default]), UsedName(ne,[Default]), UsedName(m,[Default, Implicit]), UsedName(copy$default$2,[Default]), UsedName(MapGraph;init;$,[Default]), UsedName(getEdgeWeight,[Default]), UsedName(node,[Default]), UsedName(_2,[Default]), UsedName(NodeId,[Default]), UsedName(ThisEdgeDesignator,[Default]), UsedName(GraphView;init;,[Default]), UsedName(getNodeWeight,[Default]), UsedName(wait,[Default]), UsedName(productArity,[Default]), UsedName(equals,[Default]), UsedName(notifyAll,[Default]), UsedName(ThisNodeDesignator,[Default]), UsedName(edgeById,[Default]), UsedName(notify,[Default]), UsedName(asInstanceOf,[Default]), UsedName(canEqual,[Default]), UsedName(unapply,[Default]), UsedName(outEdges,[Default]), UsedName(productElement,[Default]), UsedName(hashCode,[Default]), UsedName(MirroredElemLabels,[Default]), UsedName(Product;init;,[Default]), UsedName($asInstanceOf,[Default]), UsedName(toString,[Default]), UsedName(clone,[Default]), UsedName(nodes,[Default]), UsedName(MirroredLabel,[Default]), UsedName(WeightedGraphView;init;,[Default]), UsedName(finalize,[Default]), UsedName(nodeId,[Default]), UsedName(getClass,[Default]), UsedName(productPrefix,[Default]), UsedName(fromProduct,[Default]))) invalidates 1 classes due to The ReadmeExampleCheck$.MapGraph has the following implicit definitions changed:
+[debug] 	UsedName(m,[Default, Implicit]).
+[debug]   > by transitive inheritance: Set(ReadmeExampleCheck$.MapGraph)
+[debug]   > 
+[debug]   > 
+[debug]   > 
+[debug]         
+[debug] Invalidating (transitively) by inheritance from ReadmeExampleCheck...
+[debug] Initial set of included nodes: ReadmeExampleCheck
+[debug] Invalidated by transitive inheritance dependency: Set(ReadmeExampleCheck)
+[debug] Change NamesChange(ReadmeExampleCheck,ModifiedNames(changes = UsedName(MapGraph,[Default]), UsedName($isInstanceOf,[Default]), UsedName(##,[Default]), UsedName(ReadmeExampleCheck,[Default]), UsedName(Object;init;,[Default]), UsedName(isInstanceOf,[Default]), UsedName(==,[Default]), UsedName(eq,[Default]), UsedName(synchronized,[Default]), UsedName(!=,[Default]), UsedName(ne,[Default]), UsedName(graph,[Default]), UsedName(focusGraph,[Default]), UsedName(wait,[Default]), UsedName(equals,[Default]), UsedName(notifyAll,[Default]), UsedName(notify,[Default]), UsedName(asInstanceOf,[Default]), UsedName(hashCode,[Default]), UsedName($asInstanceOf,[Default]), UsedName(toString,[Default]), UsedName(ReadmeExampleCheck;init;$,[Default]), UsedName(clone,[Default]), UsedName(options,[Default]), UsedName(finalize,[Default]), UsedName(getClass,[Default]))) invalidates 1 classes due to The ReadmeExampleCheck has the following regular definitions changed:
+[debug] 	UsedName(MapGraph,[Default]), UsedName($isInstanceOf,[Default]), UsedName(##,[Default]), UsedName(ReadmeExampleCheck,[Default]), UsedName(Object;init;,[Default]), UsedName(isInstanceOf,[Default]), UsedName(==,[Default]), UsedName(eq,[Default]), UsedName(synchronized,[Default]), UsedName(!=,[Default]), UsedName(ne,[Default]), UsedName(graph,[Default]), UsedName(focusGraph,[Default]), UsedName(wait,[Default]), UsedName(equals,[Default]), UsedName(notifyAll,[Default]), UsedName(notify,[Default]), UsedName(asInstanceOf,[Default]), UsedName(hashCode,[Default]), UsedName($asInstanceOf,[Default]), UsedName(toString,[Default]), UsedName(ReadmeExampleCheck;init;$,[Default]), UsedName(clone,[Default]), UsedName(options,[Default]), UsedName(finalize,[Default]), UsedName(getClass,[Default]).
+[debug]   > by transitive inheritance: Set(ReadmeExampleCheck)
+[debug]   > 
+[debug]   > 
+[debug]   > 
+[debug]         
+[debug] New invalidations:
+[debug] Initial set of included nodes: 
+[debug] Previously invalidated, but (transitively) depend on new invalidations:
+[debug] Final step, transitive dependencies:
+[debug] 	Set()
+[debug] Initial set of included nodes: ReadmeExampleCheck$.MapGraph, ReadmeExampleCheck
+[debug] Invalidated macros due to upstream dependencies change: Set()
+[debug] No classes were invalidated.

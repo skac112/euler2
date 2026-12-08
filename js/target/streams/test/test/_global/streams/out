@@ -1,0 +1,4 @@
+[debug] Running TaskDef(com.github.skac112.euler.traverse.focus.FocusGraphTest, org.scalajs.testing.common.Serializer$FingerprintSerializer$$anon$5@5d706987, false, [SuiteSelector])
+[info] Tests: 12, Passed: 12, Failed: 0
+[debug] Passed tests:
+[debug] 	com.github.skac112.euler.traverse.focus.FocusGraphTest

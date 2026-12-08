@@ -1,0 +1,17 @@
+[debug] Created transactional ClassFileManager with tempDir = /home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/test-classes.bak
+[debug] About to delete class files:
+[debug] 	FocusGraphTest$.class
+[debug] 	FocusGraphTest.class
+[debug] 	FocusGraphTest$.tasty
+[debug] 	FocusGraphTest.tasty
+[debug] We backup class files:
+[debug] 	FocusGraphTest$.class
+[debug] 	FocusGraphTest.class
+[debug] 	FocusGraphTest$.tasty
+[debug] 	FocusGraphTest.tasty
+[debug] Registering generated classes:
+[debug] 	FocusGraphTest.class
+[debug] 	FocusGraphTest$.class
+[debug] 	FocusGraphTest.tasty
+[debug] 	FocusGraphTest$.tasty
+[debug] Removing the temporary directory used for backing up class files: /home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/test-classes.bak

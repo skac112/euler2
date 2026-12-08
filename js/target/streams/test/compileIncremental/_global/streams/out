@@ -1,0 +1,39 @@
+[debug] [zinc] IncrementalCompile -----------
+[debug] IncrementalCompile.incrementalCompile
+[debug] previous = Stamps for: 4 products, 2 sources, 4 libraries
+[debug] current source = Set(${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/TestWeightedGraphView.scala, ${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/FocusGraphTest.scala)
+[debug] > initialChanges = InitialChanges(Changes(added = Set(), removed = Set(), changed = Set(${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/FocusGraphTest.scala), unmodified = ...),Set(),Set(),API Changes: Set())
+[debug] 
+[debug] Initial source changes:
+[debug] 	removed: Set()
+[debug] 	added: Set()
+[debug] 	modified: Set(${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/FocusGraphTest.scala)
+[debug] Invalidated products: Set()
+[debug] External API changes: API Changes: Set()
+[debug] Modified binary dependencies: Set()
+[debug] Initial directly invalidated classes: Set(com.github.skac112.euler.traverse.focus.FocusGraphTest)
+[debug] Sources indirectly invalidated by:
+[debug] 	product: Set()
+[debug] 	binary dep: Set()
+[debug] 	external source: Set()
+[debug] All initially invalidated classes: Set(com.github.skac112.euler.traverse.focus.FocusGraphTest)
+[debug] All initially invalidated sources:Set(${BASE}/shared/src/test/scala/com/github/skac112/euler/traverse/focus/FocusGraphTest.scala)
+[debug] Initial set of included nodes: com.github.skac112.euler.traverse.focus.FocusGraphTest
+[debug] compilation cycle 1
+[info] compiling 1 Scala source to /home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/test-classes ...
+[debug] Returning already retrieved and compiled bridge: /home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-sbt-bridge/3.3.0/scala3-sbt-bridge-3.3.0.jar.
+[debug] [zinc] Running cached compiler 66b3202c for Scala Compiler version 3.3.0
+[debug] [zinc] The Scala compiler is invoked with:
+[debug] 	-scalajs
+[debug] 	-classpath
+[debug] 	/home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/test-classes:/home/skac/Dokumenty/projekty/euler2/js/target/scala-3.3.0/classes:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_sjs1_3/3.3.0/scala3-library_sjs1_3-3.3.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-js/scalajs-library_2.13/1.14.0/scalajs-library_2.13-1.14.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-js/scalajs-test-bridge_2.13/1.14.0/scalajs-test-bridge_2.13-1.14.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-core_sjs1_3/2.10.0/cats-core_sjs1_3-2.10.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/com/lihaoyi/utest_sjs1_3/0.8.2/utest_sjs1_3-0.8.2.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.12/scala-library-2.13.12.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-js/scalajs-javalib/1.14.0/scalajs-javalib-1.14.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-js/scalajs-test-interface_2.13/1.14.0/scalajs-test-interface_2.13-1.14.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/typelevel/cats-kernel_sjs1_3/2.10.0/cats-kernel_sjs1_3-2.10.0.jar:/home/skac/.cache/coursier/v1/https/repo1.maven.org/maven2/org/portable-scala/portable-scala-reflect_sjs1_2.13/1.1.2/portable-scala-reflect_sjs1_2.13-1.1.2.jar
+[debug] Scala compilation took 3.592947188 s
+[info] done compiling
+[debug] New invalidations:
+[debug] Initial set of included nodes: 
+[debug] Previously invalidated, but (transitively) depend on new invalidations:
+[debug] Final step, transitive dependencies:
+[debug] 	Set()
+[debug] Initial set of included nodes: com.github.skac112.euler.traverse.focus.FocusGraphTest
+[debug] Invalidated macros due to upstream dependencies change: Set()
+[debug] No classes were invalidated.

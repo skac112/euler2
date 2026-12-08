@@ -1,0 +1,158 @@
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:22:4 
+[error] 22 |    'HelloWorld - {
+[error]    |    ^
+[error]    |symbol literal 'HelloWorld is no longer supported,
+[error]    |use a string literal "HelloWorld" or an application Symbol("HelloWorld") instead,
+[error]    |or enclose in braces '{HelloWorld} if you want a quoted expression.
+[error]    |For now, you can also `import language.deprecated.symbolLiterals` to accept
+[error]    |the idiom, but this possibility might no longer be available in the future.
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:26:4 
+[error] 26 |    'CountingNodes - {
+[error]    |    ^
+[error]    |symbol literal 'CountingNodes is no longer supported,
+[error]    |use a string literal "CountingNodes" or an application Symbol("CountingNodes") instead,
+[error]    |or enclose in braces '{CountingNodes} if you want a quoted expression.
+[error]    |For now, you can also `import language.deprecated.symbolLiterals` to accept
+[error]    |the idiom, but this possibility might no longer be available in the future.
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:21:4 
+[error] 21 |    'Adding_new_elements - {
+[error]    |    ^
+[error]    |symbol literal 'Adding_new_elements is no longer supported,
+[error]    |use a string literal "Adding_new_elements" or an application Symbol("Adding_new_elements") instead,
+[error]    |or enclose in braces '{Adding_new_elements} if you want a quoted expression.
+[error]    |For now, you can also `import language.deprecated.symbolLiterals` to accept
+[error]    |the idiom, but this possibility might no longer be available in the future.
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:26:4 
+[error] 26 |    'Updating_existing_key - {
+[error]    |    ^
+[error]    |symbol literal 'Updating_existing_key is no longer supported,
+[error]    |use a string literal "Updating_existing_key" or an application Symbol("Updating_existing_key") instead,
+[error]    |or enclose in braces '{Updating_existing_key} if you want a quoted expression.
+[error]    |For now, you can also `import language.deprecated.symbolLiterals` to accept
+[error]    |the idiom, but this possibility might no longer be available in the future.
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:31:4 
+[error] 31 |    'Updating_key_existing_due_to_comparator_value - {
+[error]    |    ^
+[error]    |symbol literal 'Updating_key_existing_due_to_comparator_value is no longer supported,
+[error]    |use a string literal "Updating_key_existing_due_to_comparator_value" or an application Symbol("Updating_key_existing_due_to_comparator_value") instead,
+[error]    |or enclose in braces '{Updating_key_existing_due_to_comparator_value} if you want a quoted expression.
+[error]    |For now, you can also `import language.deprecated.symbolLiterals` to accept
+[error]    |the idiom, but this possibility might no longer be available in the future.
+[error] -- [E006] Not Found Error: /home/skac/Dokumenty/projekty/euler2/jvm/src/test/scala/skac/euler/Spec.scala:5:19 
+[error] 5 |class Spec extends FlatSpec with Matchers {
+[error]   |                   ^^^^^^^^
+[error]   |                   Not found: type FlatSpec
+[error]   |
+[error]   | longer explanation available when compiling with `-explain`
+[error] -- [E006] Not Found Error: /home/skac/Dokumenty/projekty/euler2/jvm/src/test/scala/skac/euler/Spec.scala:5:33 
+[error] 5 |class Spec extends FlatSpec with Matchers {
+[error]   |                                 ^^^^^^^^
+[error]   |                                 Not found: type Matchers
+[error]   |
+[error]   | longer explanation available when compiling with `-explain`
+[error] -- [E046] Cyclic Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/AbstractGraphTraverserTest.scala:9:27 
+[error] 9 |import skac.euler.analysis.Traverser._
+[error]   |                           ^
+[error]   |                           Cyclic reference involving val <import>
+[error]   |
+[error]   | longer explanation available when compiling with `-explain`
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/AbstractGraphTraverserTest.scala:17:15 
+[error] 17 |  implicit var sg = new skac.euler.impl.fastindex.immutable.Graph[Int, String]()
+[error]    |               ^
+[error]    |               type of implicit definition needs to be given explicitly
+[error] -- Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:15:15 
+[error] 15 |  implicit var sg = new skac.euler.impl.fastindex.immutable.Graph[Int, String]()
+[error]    |               ^
+[error]    |               type of implicit definition needs to be given explicitly
+[error] -- [E045] Cyclic Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:15:60 
+[error] 15 |  implicit var sg = new skac.euler.impl.fastindex.immutable.Graph[Int, String]()
+[error]    |                                                            ^
+[error]    |            Recursive import skac.euler.AutoModifiableGraph.* needs type
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E006] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:16:30 
+[error] 16 |  implicit def newNodeData(g: AutoModifiableGraph[GP, Int, String]): Int = g.nodeCount + 1
+[error]    |                              ^^^^^^^^^^^^^^^^^^^
+[error]    |                              Not found: type AutoModifiableGraph
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E046] Cyclic Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:14:56 
+[error] 14 |  type GP[ND, ED] = skac.euler.impl.fastindex.immutable.Graph[ND, ED]
+[error]    |                                                        ^
+[error]    |                                 Cyclic reference involving val <import>
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E006] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:17:30 
+[error] 17 |  implicit def newEdgeData(g: AutoModifiableGraph[GP, Int, String]): String = (g.edgeCount + 1).toString
+[error]    |                              ^^^^^^^^^^^^^^^^^^^
+[error]    |                              Not found: type AutoModifiableGraph
+[error]    |
+[error]    | longer explanation available when compiling with `-explain`
+[error] -- [E008] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/TraverserTest.scala:6:18 
+[error] 6 |import skac.euler.generators._
+[error]   |       ^^^^^^^^^^^^^^^^^^^^^
+[error]   |value generators is not a member of skac.euler, but could be made available as an extension method.
+[error]   |
+[error]   |One of the following imports might fix the problem:
+[error]   |
+[error]   |  import skac.euler.analysis.AbstractGraphTraverserTest.newEdgeData
+[error]   |  import skac.euler.analysis.AbstractGraphTraverserTest.newNodeData
+[error]   |
+[error] -- [E008] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/AbstractGraphTraverserTest.scala:7:18 
+[error] 7 |import skac.euler.generators._
+[error]   |       ^^^^^^^^^^^^^^^^^^^^^
+[error]   |value generators is not a member of skac.euler, but could be made available as an extension method.
+[error]   |
+[error]   |One of the following imports might fix the problem:
+[error]   |
+[error]   |  import skac.euler.analysis.AbstractGraphTraverserTest.newEdgeData
+[error]   |  import skac.euler.analysis.AbstractGraphTraverserTest.newNodeData
+[error]   |
+[error] -- [E006] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:8:68 
+[error] 8 |  case class MonadicMapImpl(map: Map[Int, Int] = Map.empty) extends MonadMap[Int, Int, Id, MonadicMapImpl] {
+[error]   |                                                                    ^^^^^^^^
+[error]   |                                                  Not found: type MonadMap
+[error]   |
+[error]   | longer explanation available when compiling with `-explain`
+[error] -- [E008] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:22:17 
+[error] 22 |      val m = mm + (1 -> 1) + (2 -> 2)
+[error]    |              ^^^^
+[error]    |value + is not a member of skac.euler.analysis.monadcoll.MonadMapTest.MonadicMapImpl, but could be made available as an extension method.
+[error]    |
+[error]    |One of the following imports might fix the problem:
+[error]    |
+[error]    |  import org.scalactic.Prettifier.default
+[error]    |  import skac.euler.analysis.AbstractGraphTraverserTest.newEdgeData
+[error]    |  import skac.euler.analysis.AbstractGraphTraverserTest.newNodeData
+[error]    |  import skac.euler.analysis.TraverserTest.newEdgeData
+[error]    |  import skac.euler.analysis.TraverserTest.newNodeData
+[error]    |
+[error] -- [E008] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:27:17 
+[error] 27 |      val m = mm + (1 -> 1) + (2 -> 2) + (1 -> 10)
+[error]    |              ^^^^
+[error]    |value + is not a member of skac.euler.analysis.monadcoll.MonadMapTest.MonadicMapImpl, but could be made available as an extension method.
+[error]    |
+[error]    |One of the following imports might fix the problem:
+[error]    |
+[error]    |  import org.scalactic.Prettifier.default
+[error]    |  import skac.euler.analysis.AbstractGraphTraverserTest.newEdgeData
+[error]    |  import skac.euler.analysis.AbstractGraphTraverserTest.newNodeData
+[error]    |  import skac.euler.analysis.TraverserTest.newEdgeData
+[error]    |  import skac.euler.analysis.TraverserTest.newNodeData
+[error]    |
+[error] -- [E008] Not Found Error: /home/skac/Dokumenty/projekty/euler2/shared/src/test/scala/skac/euler/analysis/monadcoll/MonadMapTest.scala:32:17 
+[error] 32 |      val m = mm + (1 -> 1) + (2 -> 2) + (3 -> 10)
+[error]    |              ^^^^
+[error]    |value + is not a member of skac.euler.analysis.monadcoll.MonadMapTest.MonadicMapImpl, but could be made available as an extension method.
+[error]    |
+[error]    |One of the following imports might fix the problem:
+[error]    |
+[error]    |  import org.scalactic.Prettifier.default
+[error]    |  import skac.euler.analysis.AbstractGraphTraverserTest.newEdgeData
+[error]    |  import skac.euler.analysis.AbstractGraphTraverserTest.newNodeData
+[error]    |  import skac.euler.analysis.TraverserTest.newEdgeData
+[error]    |  import skac.euler.analysis.TraverserTest.newNodeData
+[error]    |
+[warn] there were 4 feature warnings; re-run with -feature for details
+[warn] one warning found
+[error] 20 errors found

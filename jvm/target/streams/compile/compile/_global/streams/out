@@ -1,17 +1,9 @@
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- [E029] Pattern Match Exhaustivity Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala:20:51 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m20 |[0m  [33moverride[0m [33mdef[0m node(nodeDes: ThisNodeDesignator) = nodeDes [33mmatch[0m {[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m                                                   ^^^^^^^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[33mmatch[0m may not be exhaustive.[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mIt would fail on pattern case: _: ND, _: Function1[GraphView.NodeInfo[NodeId,ND],Boolean][0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala:22:9 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m22 |[0m    [33mcase[0m ni: ThisNodeInfo => Some(ni)[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m         ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for AbstractGraph.this.ThisNodeInfo cannot be checked at runtime because its type arguments can't be determined from ND[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m-- Unchecked Warning: /home/slawek/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/impl/fastindex/generic/AbstractGraph.scala:23:9 [0m[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m23 |[0m    [33mcase[0m n_id: NodeId => Nodes map { _.nodeInfo } find { _.id == n_id }[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m[33m   |[0m         ^[0m[0m
-[0m[[0m[33mwarn[0m] [0m[0m[33m   |[0mthe type test for AbstractGraph.this.NodeId cannot be checked at runtime because it refers to an abstract type member or type parameter[0m
-[0m[[0m[33mwarn[0m] [0m[0mthree warnings found[0m
+[warn] -- [E121] Pattern Match Warning: /home/skac/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/traverse/focus/FocusGraph.scala:700:9 
+[warn] 700 |    case _ => None
+[warn]     |         ^
+[warn]     |Unreachable case except for null (if this is intentional, consider writing case null => instead).
+[warn] -- [E121] Pattern Match Warning: /home/skac/Dokumenty/projekty/euler2/shared/src/main/scala/com/github/skac112/euler/traverse/focus/FocusGraph.scala:711:9 
+[warn] 711 |    case _ => None
+[warn]     |         ^
+[warn]     |Unreachable case except for null (if this is intentional, consider writing case null => instead).
+[warn] two warnings found
