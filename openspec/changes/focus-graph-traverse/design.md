@@ -4,153 +4,192 @@
 
 Zobacz `proposal.md` — Why. Obecny stan i ograniczenia kształtujące podejście:
 
-- `shared/.../traverse/focus/FocusGraph.scala` zawiera `traverse` z `???` oraz błędem składni w sygnaturze; `FocusGraph.edges` również jest `???`.
-- `GraphView` jest monadyczny (`M[_]`), a operacje na węzłach i krawędziach (`node`, `edges`, `getNodeWeight`, `getEdgeWeight`) zwracają `M[...]`. Implementacja musi być ogólna względem monady.
+- `GraphView` jest monadyczny (`M[_]`), a operacje na węzłach i krawędziach zwracają `M[...]`; implementacja musi być ogólna względem monady.
 - `GraphView.EdgeInfo` przechowuje orientację `srcNode`/`dstNode`, a `GraphView.Direction` wspiera `FORWARD`, `BACKWARD`, `BIDIRECT`.
 - `FocusGraph` ma `NodeId = String`, mimo że bazowy `NodeId` może być dowolnym typem `NI`.
-- Brak istniejących testów; w projekcie dostępny jest `utest` (shared) oraz `scalatest` (JVM).
+- Trawersowanie ma być ograniczone przez `maxAnalyzedNodes`, a debugInfo ma być opcjonalne.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- Poprawna, deterministyczna implementacja `traverse` odporna na cykle i krawędzie w obrębie warstwy.
-- Zachowanie bilansu focusu w warstwie, obsługa `layerCutOff`, `focusCutOff` i globalnej renormalizacji.
-- Spójność grafu wynikowego: każdy pozostawiony węzeł jest osiągalny z węzła startowego.
-- Kierunek trawersowania konfigurowalny przez `TraverseOptions.direction` (domyślnie `BIDIRECT`).
-- Uczynienie wyniku użytecznym: `FocusGraph.edges` i obsługa designatorów węzłów.
-- Testy jednostkowe pokrywające normalizację, cutoffy, przycinanie i kierunki.
+- Deterministyczne trawersowanie warstwowe z focusem wyznaczanym bezpośrednio, bez normalizacji warstwowej i globalnej.
+- Konfigurowalny czynnik podziału focusu (`focusDivisionFactor`).
+- Obsługa krawędzi same-layer z pojedynczym, deterministycznym wkładem.
+- Progi `layerCutOff` i `focusCutOff` działające na surowych focusach.
+- Opcjonalne przycinanie (`skipPruning`) i limit analizowanych węzłów (`maxAnalyzedNodes`).
+- Opcjonalne debugInfo dla grafu trawersowania i grafu wynikowego.
+- Testy jednostkowe wszystkich powyższych zachowań.
 
 **Non-Goals:**
 
+- Normalizacja focusu do sumy warstwy lub globalnej sumy.
 - Zmiany w `GraphView`, `Graph` i `WeightedGraphView` poza tym, co konieczne.
-- Naprawa istniejącego rekurencyjnego `Graph.node(Int)` dla wszystkich grafów.
-- Optymalizacje pod grafy o bardzo dużej skali (np. drzewa dominatorów).
 - Wizualizacja, serializacja i trwałość grafu wynikowego.
 
 ## Decisions
 
-### 1. Interpretacja normalizacji
+### 1. Model focusu
 
-Opis mówi o dzieleniu sum focusów przez focus warstwy, co byłoby sprzeczne z późniejszym warunkiem równości sumy focusów z focusem warstwy. Przyjmujemy normalizację skalową:
+Focus węzła startowego wynosi `1.0`. Dla analizowanego węzła `u` z `N` rozpatrywanymi krawędziami wychodzącymi do następnej lub tej samej warstwy, focus krawędzi `e` wynosi:
 
-```
-f_i = P_i * T_d / sum(P)
-```
-
-gdzie `P_i` to focus wstępny elementu, a `T_d` to focus przynależny warstwie. Dzięki temu suma focusów elementów zbioru wynosi dokładnie `T_d`, co jest wymagane przy korekcie po `layerCutOff`.
-
-Alternatywa (dosłowne dzielenie przez `T_d`) została odrzucona, bo nie zachowuje bilansu focusu i przeczy warunkowi korekty.
-
-### 2. Focus warstwy i bilans
-
-```
-T(0) = 1
-T(d) = T(d-1) * (1 - focusDecay)
+```text
+factor = N ^ focusDivisionFactor
+focus(e) = (focus(u) * weight(e) * (1 - focusDecay)) / factor
 ```
 
-Krawędzie warstwy `d` normalizujemy do `T(d)`, a węzły warstwy `d+1` do `T(d+1)`. Decay następuje więc na przejściu węzły -> krawędzie -> węzły następnej warstwy, a strata focusu jest jawna. Suma wstępna równa zero (np. zerowe wagi) daje focus 0 wszystkim elementom zbioru; elementy te są następnie eliminowane przez `layerCutOff`.
+`focusDivisionFactor` należy do `[0, 1]`, domyślnie `1`. Dla `N = 0` nie ma krawędzi do policzenia.
 
-### 3. Krawędzie w obrębie warstwy
+Focus węzła następnej warstwy to:
 
-Krawędź, której oba końce są w warstwie `d`, należy do krawędzi warstwy `d` i ma `depth = d`. Nie tworzy nowego węzła i nie może być jedynym połączeniem z warstwą poprzednią. Jej wstępny focus to suma wkładów końców widocznych w danym kierunku:
+```text
+focus(v) = weight(v) * suma focusów krawędzi incydentnych z v
+```
 
-- `BIDIRECT`: `w_e * (f_u + f_v)`,
-- `FORWARD`: `w_e * f_src`,
-- `BACKWARD`: `w_e * f_dst`,
-- pętla własna: wkład liczony raz.
+Focus nie jest później normalizowany ani korygowany.
 
-Alternatywa (pomijanie takich krawędzi) została odrzucona przez użytkownika; uwzględnienie ich wymaga dodania `depth` do `FocusEdgeData`.
+Alternatywa: normalizacja do sumy warstwy i globalna renormalizacja. Odrzucona przez użytkownika; focus ma być bezpośrednim wynikiem wzorów.
 
-### 4. Kierunek trawersowania
+### 2. Krawędzie same-layer
 
-`TraverseOptions` zyskuje pole `direction: Direction = BIDIRECT`. Trawersowanie korzysta z `baseGraphView.edges(nodeInfo, direction)`. Relacja przejścia jest zgodna z kierunkiem: dla `FORWARD` przechodzimy ze źródła do celu, dla `BACKWARD` z celu do źródła, dla `BIDIRECT` w obie strony.
+Krawędź łącząca dwa węzły tej samej warstwy ma `depth` równej tej warstwie i nie tworzy nowego węzła. Jej focus jest **pojedynczym** wkładem wybranego deterministycznie końca:
 
-Spójność po przycinaniu definiujemy jako osiągalność każdego pozostawionego węzła z węzła startowego po relacji przejścia (niekoniecznie po orientacji `src`/`dst`). Dla `BIDIRECT` jest to równoważne ścieżkom do startu; dla `FORWARD`/`BACKWARD` jest naturalnym uogólnieniem.
+- `FORWARD`: wkład końca źródłowego, jeśli jest rozpatrywany,
+- `BACKWARD`: wkład końca docelowego, jeśli jest rozpatrywany,
+- `BIDIRECT`: spośród dostępnych wkładów wybierany jest wkład końca o mniejszym identyfikatorze w porządku `toString`.
 
-### 5. Sekwencyjna eliminacja krawędzi przez layerCutOff
+Liczba rozpatrywanych krawędzi `N` dla węzła obejmuje wszystkie jego krawędzie wychodzące do następnej lub tej samej warstwy, także te, których wkład nie został wybrany dla krawędzi same-layer.
 
-Krawędzie rozpatrujemy sekwencyjnie i po każdym usunięciu aktualizujemy zbiór pozostałych krawędzi. Dzięki temu reguła „jedynego połączenia” nie zawodzi również wtedy, gdy węzeł ma kilka krawędzi poniżej `layerCutOff`: pierwsze krawędzie mogą zostać usunięte jako niejedyne, ale ostatnia krawędź łącząca pozostawiony węzeł z warstwą poprzednią staje się jedyną i zostaje zachowana. Warunek silniejszy nie jest potrzebny.
+### 3. Kierunek i warstwy
 
-Kolejność rozpatrywania jest deterministyczna: krawędzie sortujemy rosnąco po focusie, aby w razie konieczności zachować krawędź o najwyższym focusie. Po zakończeniu eliminacji renormalizujemy wszystkie pozostałe krawędzie warstwy do `T(d)`.
+`direction` steruje kierunkiem przejścia; `baseGraphView.edges(nodeInfo, direction)` zwraca odpowiednie krawędzie. Warstwy są wyznaczane od startu; każdy węzeł należy do co najwyżej jednej warstwy. Krawędzie prowadzące do wcześniejszych warstw są pomijane przy analizie.
 
-### 6. Przycinanie: struktury sumy ścieżek per węzeł
+Spójność po przycinaniu definiujemy jako osiągalność każdego pozostawionego węzła z węzła startowego po relacji przejścia.
 
-Przycinanie realizujemy zgodnie z pierwotną propozycją, ale ze strukturami ścieżek prowadzonymi **osobno dla każdego pozostawionego węzła** (nie dla całej warstwy). Dla węzła `w` struktura `P_w` opisuje sumę wszystkich ścieżek łączących `w` z węzłem początkowym w bieżącym grafie wynikowym:
+### 4. Cutoffy bez renormalizacji
 
-- dla każdej warstwy `k ≤ depth(w)` przechowujemy zbiór węzłów `N_k(w)` i zbiór krawędzi `E_k(w)`, które leżą na co najmniej jednej takiej ścieżce,
-- ścieżki są liczone w relacji przejścia zgodnej z `direction`; krawędzie same-layer w warstwie `k` wchodzą do `E_k(w)`,
-- struktura jest sumą ścieżek, a nie pojedynczą ścieżką witness. Po usunięciu elementu nie szukamy nowej ścieżki poza `P_w`: każda alternatywa już w `P_w` była. Przycinamy `P_w` do elementów, które nadal leżą na jakiejś ścieżce, i sprawdzamy, czy `w` nadal jest połączony z początkiem.
+`layerCutOff` usuwa węzły i krawędzie o focusie poniżej progu już podczas trawersowania. Dla krawędzi prowadzących do następnej warstwy zachowywana jest co najmniej jedna krawędź łącząca pozostawiony węzeł z warstwą poprzednią. `focusCutOff` usuwa elementy podczas przycinania z zachowaniem spójności.
 
-Kolejność: od `d = D` (najgłębsza warstwa) w dół do `0`. Dla warstwy `d`:
+Po usunięciu elementów focusy pozostałych elementów nie są renormalizowane ani korygowane.
 
-- dla `d = D`: usuń bezwarunkowo węzły z `focus < focusCutOff` wraz z incydentnymi krawędziami, następnie zbuduj `P_w` dla pozostałych węzłów warstwy `D`;
-- dla `d < D`: najpierw zbuduj `P_w` dla pozostawionych węzłów warstwy `d` (potrzebne, bo krawędzie same-layer mogą czynić jedne węzły tej warstwy zależnymi od innych), następnie rozpatrz usunięcie węzłów warstwy `d` z `focus < focusCutOff`, aktualizując struktury;
-- na końcu warstwy `d` rozpatrz krawędzie `depth = d`: same-layer w `d` oraz cross-layer `d → d+1`. Krawędzie wchodzące do warstwy `d` mają `depth = d-1` i są rozpatrywane przy warstwie `d-1`.
+### 5. Limit analizowanych węzłów
 
-Budowa `P_w` polega na przejściu wstecz od `w` po relacji przejścia w bieżącym grafie, ograniczonym do warstw `≤ depth(w)`, i pogrupowaniu odwiedzonych węzłów i krawędzi według warstw. Struktury głębszych warstw pozostają aktywne. Po każdej eliminacji aktualizujemy tylko te `P_w`, które zawierały usunięty element; indeks `element → {w}` pozwala znaleźć je bez skanowania grafu. Szybki warunek konieczny: w każdej warstwie `P_w` musi pozostać co najmniej jeden węzeł lub krawędź. To nie wystarcza, więc dodatkowo sprawdzamy spójne przejście przez wszystkie warstwy, np. przez przecięcie osiągalności od początku i od `w` wewnątrz `P_w`.
+`maxAnalyzedNodes` (domyślnie 1000; 0 lub ujemna = brak limitu) ogranicza liczbę rozwiniętych węzłów. Węzeł startowy liczy się do limitu. Analiza węzła jest atomowa; w obrębie warstwy analizowany jest deterministyczny prefiks mieszczący się w budżecie.
 
-**Ponowna ocena kandydatów.** Usunięcie węzła `v` może sprawić, że kandydaci wcześniej zachowani wyłącznie ze względu na połączenie `v` z początkiem staną się usuwalni. Po usunięciu `v`:
+Jeśli budżet wyczerpie się w środku warstwy, trawersowanie kończy się po przeanalizowaniu prefiksu. Nieprzeanalizowane węzły bieżącej warstwy zachowują dotychczasowy focus; focusy przeanalizowanych krawędzi i odkrytych węzłów następnej warstwy są wyznaczane normalnymi wzorami, bez dodatkowej normalizacji.
 
-- odrzucamy `P_v`,
-- do kolejki wracają kwalifikujący się (`focus < focusCutOff`) sąsiedzi `v` z tej samej warstwy połączeni krawędzią same-layer, których wcześniej nie można było usunąć,
-- ogólniej: śledzimy dla odrzuconego kandydata zbiór węzłów, których połączenie go blokowało, i requeue'ujemy kandydata, gdy wszystkie te węzły znikną.
+### 6. Opcjonalne przycinanie
 
-Dlatego w przycinaniu „jedna próba na element” nie wystarcza: kandydat może stać się usuwalny po usunięciu węzła, który był powodem jego zachowania. Kolejka działa aż do ustabilizowania się wyniku; kolejność w obrębie warstwy jest deterministyczna (najpierw węzły, potem krawędzie, sortowanie po focusie i identyfikatorze).
+`skipPruning: Boolean = false`. Gdy `true`, etap przycinania jest pomijany, a graf wynikowy jest grafem trawersowania; `focusCutOff` nie wpływa na wynik. Gdy `false`, działa przycinanie opisane w §7.
 
-Złożoność: element spoza wszystkich `P_w` jest odrzucany w `O(1)` dzięki indeksowi. Aktualizacja dotyczy tylko struktur zawierających usunięty element i kosztuje proporcjonalnie do ich rozmiaru, a nie do całego grafu. Pamięć to `O(Σ_w |P_w|)` (w najgorszym razie `O(V^2)`, zwykle znacznie mniej); ewentualne współdzielenie struktur można dodać później bez zmiany kontraktu. To wykorzystuje istniejący podział na warstwy i daje przewagę nad globalnym BFS na kandydata.
+### 7. Przycinanie na strukturach ścieżek
 
-### 7. Pośredni model i konstrukcja wyniku
+Przycinanie odbywa się od najgłębszej warstwy w dół. Dla każdego pozostawionego węzła `w` utrzymywana jest struktura `P_w` będąca sumą wszystkich ścieżek łączących `w` z początkiem:
 
-Trawersowanie buduje niemutowalne struktury:
+- dla każdej warstwy `k ≤ depth(w)` przechowywane są zbiory węzłów i krawędzi na co najmniej jednej ścieżce,
+- po usunięciu elementu struktury zawierające go są przycinane do elementów, które nadal leżą na ścieżce; nie szukamy ścieżek poza starą strukturą,
+- element jest usuwany tylko wtedy, gdy żaden pozostawiony węzeł nie traci połączenia z początkiem,
+- po usunięciu węzła kandydaci z tej samej warstwy, którzy byli blokowani przez ten węzeł, są ponownie oceniani,
+- kolejność jest deterministyczna: warstwy od najgłębszej, w warstwie węzły potem krawędzie, sortowanie po focusie i identyfikatorze.
 
-- `TraversalNode(baseInfo: NodeInfo[NI, N], focus: Double, depth: Int)`,
-- `TraversalEdge(baseInfo: EdgeInfo[EI, E, NI], focus: Double, depth: Int, srcNid: NI, dstNid: NI)`.
+### 8. DebugInfo
 
-Dopiero po przycinaniu powstaje `FocusGraph`:
+`TraverseOptions.addDebugInfo: Boolean = false`. `FocusGraph` zyskuje pole `debugInfo: Option[DebugInfo]`:
 
-- `FocusNodeData(focus, baseNode, depth)`,
-- `FocusEdgeData(focus, baseEdge, depth)` — pole `depth` dodane w tym change,
-- `NodeInfo[String, ...]` i `EdgeInfo[String, ..., String]` z kluczami `String` tworzonymi z `NI.toString`/`EI.toString`,
-- rejestr ID wykrywa kolizje `toString` i dodaje deterministyczny sufiks (`#1`, `#2`, ...).
+- `None`, gdy debugInfo jest wyłączone,
+- `Some(DebugInfo(...))`, gdy jest włączone, także dla pustego wyniku.
 
-Alternatywa: indeksy licznikowe. Odrzucona, bo utrudnia mapowanie wyniku na bazowy graf; `toString` z obsługą kolizji jest czytelniejszy i deterministyczny.
+Model:
 
-### 8. Obsługa designatorów i `edges()`
+```scala
+case class DebugInfo(
+  analyzedNodes: Int,
+  analyzedEdges: Int,
+  traversal: GraphDebugInfo,
+  result: GraphDebugInfo)
 
-`FocusGraph.edges(nd, direction)` rozwiązuje designator do klucza `String` (obsługa `String`, `NodeInfo`, `Int`, funkcji predykatu) i filtruje krawędzie po `srcNode`/`dstNode`. Dodatkowo `node`/`edge` są nadpisywane tak, aby działały dla tych samych designatorów bez wchodzenia w rekurencyjny `Graph.node(Int)`.
+case class GraphDebugInfo(
+  nodeCount: Int,
+  edgeCount: Int,
+  nodeWeightMin: Double,
+  nodeWeightMax: Double,
+  nodeWeightAverage: Double,
+  nodeWeightVariance: Double,
+  edgeWeightMin: Double,
+  edgeWeightMax: Double,
+  edgeWeightAverage: Double,
+  edgeWeightVariance: Double,
+  layers: Vector[LayerDebugInfo])
 
-### 9. Węzeł startowy i walidacja opcji
+case class LayerDebugInfo(
+  depth: Int,
+  nodeCount: Int,
+  edgeCount: Int,
+  nodeFocusSum: Double,
+  nodeFocusMin: Double,
+  nodeFocusMax: Double,
+  nodeFocusAverage: Double,
+  nodeFocusVariance: Double,
+  edgeFocusSum: Double,
+  edgeFocusMin: Double,
+  edgeFocusMax: Double,
+  edgeFocusAverage: Double,
+  edgeFocusVariance: Double)
+```
 
-- `baseGraphView.node(startNode)` zwraca `None` -> pusty `FocusGraph` (zero węzłów i krawędzi), bez wyjątku.
-- `focusDecay` musi należeć do `[0, 1)`, a `layerCutOff` i `focusCutOff` muszą być skończone i nieujemne; inaczej `IllegalArgumentException`.
-- Wagi ujemne są poza kontraktem; implementacja używa `sum > 0` jako warunku normalizacji, więc zbiory o niedodatniej sumie dostają focus 0 i są eliminowane przez cutoff.
+Definicje:
 
-### 10. Implementacja monadyczna
+- `analyzedNodes`: unikalne rozwinięte węzły bazowe; start liczy się.
+- `analyzedEdges`: unikalne krawędzie bazowe sprawdzone podczas analizy węzłów (deduplikacja po `EdgeId`).
+- Sekcja `traversal`: graf trawersowania przed przycinaniem.
+- Sekcja `result`: graf wynikowy (po przycinaniu lub bez niego, gdy `skipPruning = true`).
+- `layers`: depths od `0` do maksymalnego depth danego grafu; puste warstwy mają zerowe liczności i statystyki.
+- Statystyki wag: wagi bazowe, wariancja populacyjna; dla pustego zbioru `0.0`.
+- Statystyki focusu: focusy bez normalizacji; wynik używa tych samych focusów co graf trawersowania dla ocalałych elementów.
+- `nodeCount`/`edgeCount`: liczebność całego danego grafu.
+
+Generowanie odbywa się tylko przy `addDebugInfo = true`; nie zmienia wyniku.
+
+### 9. Budowa wyniku i designatory
+
+`FocusGraph` powstaje z ocalałych elementów. Identyfikatory wyniku są typu `String` i powstają z identyfikatorów bazowych; kolizje `toString` są rozwiązywane deterministycznym sufiksem. `FocusNodeData` przechowuje focus, bazowy designator i depth; `FocusEdgeData` — focus, bazowy designator i depth.
+
+`FocusGraph.edges(nd, direction)` obsługuje designatory `String`, `NodeInfo`, `Int` i predykat; `node`/`edge` są nadpisywane, aby uniknąć rekurencji `Graph.node(Int)`.
+
+### 10. Walidacja opcji
+
+- `focusDecay` w `[0, 1)`.
+- `focusDivisionFactor` w `[0, 1]`.
+- `layerCutOff` i `focusCutOff` skończone i nieujemne.
+- `maxAnalyzedNodes` bez ograniczeń walidacyjnych; 0/ujemna = brak limitu.
+- Niepoprawne wartości powodują `IllegalArgumentException`.
+
+### 11. Implementacja monadyczna
 
 Warstwy przetwarzamy pętlą ogona z akumulatorem w `M`:
 
-1. Pobierz krawędzie wszystkich węzłów warstwy (`traverse`/`foldM` po `Vector`).
-2. Zagreguj wstępne focusy krawędzi (mapa `EI -> Double`) i węzłów następnej warstwy (mapa `NI -> (NodeInfo, suma wstępna, waga)`).
-3. Wykonaj czyste obliczenia normalizacji i cutoffów.
-4. Dołącz zachowane elementy do akumulatora, ustaw następną warstwę.
-5. Powtarzaj, dopóki następna warstwa nie jest pusta.
+1. Wyznacz prefiks węzłów warstwy mieszczący się w budżecie `maxAnalyzedNodes`.
+2. Pobierz ich krawędzie (`traverse`/`foldM` po `Vector`).
+3. Zagreguj focusy krawędzi według wzoru z §1, z pojedynczym wkładem dla same-layer.
+4. Wyznacz focusy następnej warstwy jako waga * suma focusów krawędzi.
+5. Zastosuj `layerCutOff` bez renormalizacji.
+6. Dołącz zachowane elementy do akumulatora; zakończ przy pustej następnej warstwie lub wyczerpaniu budżetu.
+7. Jeśli `addDebugInfo`, zbierz liczniki i dane do statystyk.
 
-Kolejność elementów jest deterministyczna (sortowanie po ID bazowym przed przetwarzaniem), co stabilizuje wyniki i testy.
+Kolejność elementów jest deterministyczna (sortowanie po identyfikatorze bazowym), co stabilizuje wyniki i testy.
 
 ## Risks / Trade-offs
 
-- `[Interpretacja normalizacji]` Opis można czytać jako dosłowne dzielenie przez focus warstwy -> Mitigacja: decyzja i uzasadnienie zapisane powyżej; testy sprawdzają sumy równe focusowi warstwy.
-- `[Kolejność i ponowna ocena]` Wynik zależy od kolejności eliminacji i requeue -> Mitigacja: deterministyczna kolejność (warstwy od `D` w dół, w warstwie węzły potem krawędzie, sortowanie po focusie i identyfikatorze) oraz testy ponownej oceny same-layer.
-- `[Rozmiar struktur P_w]` Suma ścieżek per węzeł może rosnąć do `O(V^2)` -> Mitigacja: budowa tylko dla pozostawionych węzłów, aktualizacja tylko struktur zawierających usunięty element; ewentualne współdzielenie struktur bez zmiany kontraktu.
-- `[Wielokrotna ocena kandydata]` Requeue może powodować wielokrotne sprawdzenie tego samego kandydata -> Mitigacja: kolejka zależności i monotoniczne przycinanie struktur; liczba requeue ograniczona liczbą usuniętych blokujących węzłów.
-- `[Kolizje toString]` -> Mitigacja: rejestr ID z sufiksem.
-- `[Wagi ujemne]` -> Mitigacja: poza kontraktem; niedodatnie sumy dają focus 0 i eliminację.
-- `[Zmiana API]` `FocusEdgeData` i `TraverseOptions` zyskują pola -> Mitigacja: aktualizacja wszystkich użyć w repozytorium; brak external consumers w tym projekcie.
+- `[Brak normalizacji]` Focusy mogą przybierać wartości zależne od liczby krawędzi i wag; to zamierzone -> Mitigacja: testy wzoru i `focusDivisionFactor`.
+- `[Same-layer single contribution]` Jeden z końców nie wpływa na focus krawędzi -> Mitigacja: deterministyczny wybór końca i testy.
+- `[Limit analizowanych węzłów]` Częściowa warstwa może zawierać nieprzeanalizowane węzły -> Mitigacja: zachowują dotychczasowy focus; testy sum i struktury.
+- `[Przycinanie]` Dynamiczne usuwanie i ponowna ocena kandydatów -> Mitigacja: struktury ścieżek per węzeł, deterministyczna kolejność i testy mostów.
+- `[DebugInfo]` Narzut zbierania danych -> Mitigacja: domyślnie wyłączone; zbieranie tylko po włączeniu.
+- `[Zmiana API]` Nowe pola w `TraverseOptions`, `FocusGraph`, `GraphDebugInfo` -> Mitigacja: wartości domyślne i aktualizacja użyć w repozytorium.
 
 ## Migration Plan
 
-Zmiana biblioteczna w repozytorium; brak migracji danych. Należy zaktualizować wszystkie konstrukcje `FocusEdgeData` i `TraverseOptions` w kodzie oraz testach. Rollback polega na przywróceniu poprzedniej wersji pliku `FocusGraph.scala` (metoda `traverse` pozostaje wtedy niezaimplementowana).
+Zmiana biblioteczna w repozytorium; brak migracji danych. Należy zaktualizować konstrukcje `TraverseOptions` i `FocusGraph` w kodzie oraz testach. Rollback polega na przywróceniu poprzedniej wersji `FocusGraph.scala` i powiązanych testów.
 
 ## Open Questions
 

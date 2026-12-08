@@ -22,7 +22,7 @@ object FocusGraphTest extends TestSuite {
   def approx(a: Double, b: Double): Boolean = math.abs(a - b) < 1e-9
 
   val tests = Tests {
-    test("basic layered traversal and normalization") {
+    test("basic layered traversal and focus computation") {
       val gv = graph(
         Seq("S", "A", "B", "C"),
         ("e1", "S", "A", 1.0),
@@ -36,12 +36,12 @@ object FocusGraphTest extends TestSuite {
       assert(nodeDepth(fg, "B") == 1)
       assert(nodeDepth(fg, "C") == 2)
       assert(approx(nodeFocus(fg, "S"), 1.0))
-      assert(approx(nodeFocus(fg, "A"), 1.0 / 12.0))
-      assert(approx(nodeFocus(fg, "B"), 1.0 / 12.0))
-      assert(approx(nodeFocus(fg, "C"), 1.0 / 12.0))
-      assert(approx(edgeFocus(fg, "e1"), 1.0 / 6.0))
-      assert(approx(edgeFocus(fg, "e2"), 1.0 / 6.0))
-      assert(approx(edgeFocus(fg, "e3"), 1.0 / 6.0))
+      assert(approx(nodeFocus(fg, "A"), 0.25))
+      assert(approx(nodeFocus(fg, "B"), 0.25))
+      assert(approx(nodeFocus(fg, "C"), 0.125))
+      assert(approx(edgeFocus(fg, "e1"), 0.25))
+      assert(approx(edgeFocus(fg, "e2"), 0.25))
+      assert(approx(edgeFocus(fg, "e3"), 0.125))
       assert(fg.nodeById("A").get.data.baseNode == com.github.skac112.euler.GraphView.NodeInfo[String, String]("A", "A"))
       assert(fg.edgeById("e1").get.data.baseEdge == com.github.skac112.euler.GraphView.EdgeInfo[String, String, String]("e1", "e1", "S", "A"))
     }
@@ -56,9 +56,9 @@ object FocusGraphTest extends TestSuite {
       assert(fg.nodeCount == 3)
       assert(fg.edgeCount == 3)
       assert(fg.edgeById("e3").get.data.depth == 1)
-      assert(approx(nodeFocus(fg, "A"), 1.0 / 16.0))
-      assert(approx(nodeFocus(fg, "B"), 1.0 / 16.0))
-      assert(approx(edgeFocus(fg, "e3"), 1.0 / 8.0))
+      assert(approx(nodeFocus(fg, "A"), 0.25))
+      assert(approx(nodeFocus(fg, "B"), 0.25))
+      assert(approx(edgeFocus(fg, "e3"), 0.125))
     }
 
     test("direction controls traversal") {
@@ -104,8 +104,8 @@ object FocusGraphTest extends TestSuite {
       assert(fg.edgeCount == 1)
       assert(fg.nodeById("B").isEmpty)
       assert(fg.edgeById("e2").isEmpty)
-      assert(approx(nodeFocus(fg, "A"), 1.0 / 6.0))
-      assert(approx(edgeFocus(fg, "e1"), 1.0 / 3.0))
+      assert(approx(nodeFocus(fg, "A"), 0.25))
+      assert(approx(edgeFocus(fg, "e1"), 0.25))
 
       val emptyLayer = run(gv, options = TraverseOptions(0.5, 0.5, 0.0, Direction.BIDIRECT))
       assert(emptyLayer.nodeCount == 1)
@@ -145,7 +145,7 @@ object FocusGraphTest extends TestSuite {
 
     test("pruning removes leaves but keeps a low focus node on a sole path") {
       val nodes = Seq("S", "A", "B") ++ (1 to 10).map(i => s"C$i")
-      val edges = Vector(("eSA", "S", "A", 1.0), ("eAB", "A", "B", 1.0)) ++
+      val edges = Vector(("eSA", "S", "A", 1.0), ("eAB", "A", "B", 3.0)) ++
         (1 to 10).map(i => (s"eC$i", "S", s"C$i", 1.0))
       val gv = TestWeightedGraphView(nodes.map(_ -> 1.0).toMap, edges)
       val fg = run(gv, options = TraverseOptions(0.5, 0.0, 0.06, Direction.BIDIRECT))
@@ -190,6 +190,184 @@ object FocusGraphTest extends TestSuite {
       assert(approx(fg.getNodeWeight(fg.nodeById("A").get), nodeFocus(fg, "A")))
       assert(approx(fg.getEdgeWeight("e1"), edgeFocus(fg, "e1")))
       assert(approx(fg.getEdgeWeight(fg.edgeById("e1").get), edgeFocus(fg, "e1")))
+    }
+
+    test("default maxAnalyzedNodes and unlimited values") {
+      assert(FocusGraph.defaultTraverseOptions.maxAnalyzedNodes == 1000)
+      assert(FocusGraph.defaultTraverseOptions.focusDivisionFactor == 1.0)
+      assert(FocusGraph.defaultTraverseOptions.addDebugInfo == false)
+      assert(FocusGraph.defaultTraverseOptions.skipPruning == false)
+      val gv = graph(
+        Seq("S", "A", "B", "C"),
+        ("e1", "S", "A", 1.0),
+        ("e2", "S", "B", 1.0),
+        ("e3", "A", "C", 1.0))
+      val full = run(gv)
+      val zero = run(gv, options = openOptions.copy(maxAnalyzedNodes = 0))
+      val negative = run(gv, options = openOptions.copy(maxAnalyzedNodes = -5))
+      assert(zero.nodeCount == full.nodeCount)
+      assert(zero.edgeCount == full.edgeCount)
+      assert(negative.nodeCount == full.nodeCount)
+      assert(negative.edgeCount == full.edgeCount)
+    }
+
+    test("maxAnalyzedNodes equal to one analyzes only start") {
+      val gv = graph(
+        Seq("S", "A", "B", "C"),
+        ("e1", "S", "A", 1.0),
+        ("e2", "S", "B", 1.0),
+        ("e3", "A", "C", 1.0))
+      val fg = run(gv, options = openOptions.copy(maxAnalyzedNodes = 1, addDebugInfo = true))
+      assert(fg.nodeCount == 3)
+      assert(fg.edgeCount == 2)
+      assert(fg.nodeById("C").isEmpty)
+      assert(fg.edgeById("e3").isEmpty)
+      val d = fg.debugInfo.get
+      assert(d.analyzedNodes == 1)
+      assert(d.analyzedEdges == 2)
+      assert(d.traversal.layers.size == 2)
+      assert(d.traversal.layers(0).edgeCount == 2)
+      assert(approx(d.traversal.layers(0).edgeFocusSum, 0.5))
+      assert(d.traversal.layers(1).nodeCount == 2)
+      assert(d.traversal.layers(1).edgeCount == 0)
+      assert(approx(d.traversal.layers(1).nodeFocusSum, 0.5))
+    }
+
+    test("maxAnalyzedNodes stops mid layer and keeps focus values") {
+      val gv = TestWeightedGraphView(
+        Map("S" -> 1.0, "A" -> 1.0, "B" -> 1.0, "C" -> 1.0, "A1" -> 1.0, "B1" -> 1.0, "C1" -> 1.0),
+        Vector(
+          ("eSA", "S", "A", 1.0),
+          ("eSB", "S", "B", 1.0),
+          ("eSC", "S", "C", 1.0),
+          ("eAA", "A", "A1", 1.0),
+          ("eBB", "B", "B1", 1.0),
+          ("eCC", "C", "C1", 1.0)))
+      val fg = run(gv, options = openOptions.copy(maxAnalyzedNodes = 2, addDebugInfo = true))
+      assert(fg.nodeCount == 5)
+      assert(fg.edgeCount == 4)
+      assert(fg.nodeById("B1").isEmpty)
+      assert(fg.nodeById("C1").isEmpty)
+      assert(fg.edgeById("eBB").isEmpty)
+      assert(fg.edgeById("eCC").isEmpty)
+      val d = fg.debugInfo.get
+      assert(d.analyzedNodes == 2)
+      assert(d.analyzedEdges == 4)
+      assert(approx(d.traversal.layers(1).nodeFocusSum, 0.5))
+      assert(approx(d.traversal.layers(1).edgeFocusSum, 1.0 / 12.0))
+      assert(approx(d.traversal.layers(2).nodeFocusSum, 1.0 / 12.0))
+    }
+
+    test("maxAnalyzedNodes stops at layer boundary") {
+      val gv = graph(
+        Seq("S", "A", "A1", "X"),
+        ("eSA", "S", "A", 1.0),
+        ("eAA", "A", "A1", 1.0),
+        ("eA1X", "A1", "X", 1.0))
+      val fg = run(gv, options = openOptions.copy(maxAnalyzedNodes = 2, addDebugInfo = true))
+      assert(fg.nodeCount == 3)
+      assert(fg.edgeCount == 2)
+      assert(fg.nodeById("X").isEmpty)
+      assert(fg.edgeById("eA1X").isEmpty)
+      val d = fg.debugInfo.get
+      assert(d.analyzedNodes == 2)
+      assert(d.analyzedEdges == 2)
+    }
+
+    test("debugInfo contains weights, counts and layers for both graphs") {
+      val gv = graph(
+        Seq("S", "A", "B", "C"),
+        ("e1", "S", "A", 1.0),
+        ("e2", "S", "B", 1.0),
+        ("e3", "A", "C", 1.0))
+      val fg = run(gv, options = openOptions.copy(addDebugInfo = true))
+      val d = fg.debugInfo.get
+      assert(d.analyzedNodes == 4)
+      assert(d.analyzedEdges == 3)
+      assert(approx(d.traversal.nodeWeightMin, 1.0))
+      assert(approx(d.traversal.nodeWeightMax, 1.0))
+      assert(approx(d.traversal.nodeWeightAverage, 1.0))
+      assert(approx(d.traversal.nodeWeightVariance, 0.0))
+      assert(approx(d.traversal.edgeWeightAverage, 1.0))
+      assert(d.traversal.nodeCount == 4)
+      assert(d.traversal.edgeCount == 3)
+      assert(d.result.nodeCount == 4)
+      assert(d.result.edgeCount == 3)
+      assert(d.traversal.layers.size == 3)
+      assert(d.traversal.layers(0).nodeCount == 1)
+      assert(d.traversal.layers(0).edgeCount == 2)
+      assert(d.traversal.layers(1).nodeCount == 2)
+      assert(d.traversal.layers(1).edgeCount == 1)
+      assert(d.traversal.layers(2).nodeCount == 1)
+      assert(d.traversal.layers(2).edgeCount == 0)
+      assert(approx(d.traversal.layers(0).nodeFocusSum, 1.0))
+      assert(approx(d.traversal.layers(0).edgeFocusSum, 0.5))
+      assert(approx(d.traversal.layers(1).nodeFocusSum, 0.5))
+      assert(approx(d.traversal.layers(1).edgeFocusSum, 0.125))
+      assert(approx(d.traversal.layers(2).nodeFocusSum, 0.125))
+      assert(approx(d.traversal.layers(2).edgeFocusSum, 0.0))
+            assert(d.result.layers.size == 3)
+      assert(approx(d.result.layers(0).nodeFocusSum, 1.0))
+      assert(approx(d.result.layers(1).nodeFocusSum, 0.5))
+      assert(approx(d.result.layers(2).nodeFocusSum, 0.125))
+      assert(approx(d.result.layers(0).edgeFocusSum, 0.5))
+      assert(approx(d.result.layers(1).edgeFocusSum, 0.125))
+    }
+
+    test("focusDivisionFactor controls focus division") {
+      val gv = graph(Seq("S", "A", "B"), ("e1", "S", "A", 1.0), ("e2", "S", "B", 1.0))
+      val factor1 = run(gv, options = openOptions.copy(focusDivisionFactor = 1.0))
+      assert(approx(edgeFocus(factor1, "e1"), 0.25))
+      assert(approx(nodeFocus(factor1, "A"), 0.25))
+      val factor0 = run(gv, options = openOptions.copy(focusDivisionFactor = 0.0))
+      assert(approx(edgeFocus(factor0, "e1"), 0.5))
+      assert(approx(edgeFocus(factor0, "e2"), 0.5))
+      assert(approx(nodeFocus(factor0, "A"), 0.5))
+      intercept[IllegalArgumentException] {
+        run(gv, options = openOptions.copy(focusDivisionFactor = 1.5))
+      }
+      intercept[IllegalArgumentException] {
+        run(gv, options = openOptions.copy(focusDivisionFactor = -0.1))
+      }
+    }
+
+    test("skipPruning disables the pruning stage") {
+      val gv = graph(
+        Seq("S", "A", "B", "C"),
+        ("e1", "S", "A", 1.0),
+        ("e2", "S", "B", 1.0),
+        ("e3", "A", "C", 1.0))
+      val options = openOptions.copy(focusCutOff = 0.2)
+      val pruned = run(gv, options = options)
+      assert(pruned.nodeById("C").isEmpty)
+      assert(pruned.edgeById("e3").isEmpty)
+      val skipped = run(gv, options = options.copy(skipPruning = true))
+      assert(skipped.nodeById("C").nonEmpty)
+      assert(skipped.edgeById("e3").nonEmpty)
+      assert(approx(nodeFocus(skipped, "C"), 0.125))
+    }
+
+    test("debugInfo is optional and present for empty result when enabled") {
+      val gv = graph(Seq("S", "A"), ("e1", "S", "A", 1.0))
+      val without = run(gv)
+      assert(without.debugInfo.isEmpty)
+      val withDebug = run(gv, options = openOptions.copy(addDebugInfo = true))
+      assert(withDebug.debugInfo.nonEmpty)
+      assert(without.nodeCount == withDebug.nodeCount)
+      assert(without.edgeCount == withDebug.edgeCount)
+      assert(approx(nodeFocus(without, "A"), nodeFocus(withDebug, "A")))
+
+      val empty = run(gv, "missing", openOptions.copy(addDebugInfo = true))
+      assert(empty.debugInfo.nonEmpty)
+      val d = empty.debugInfo.get
+      assert(d.analyzedNodes == 0)
+      assert(d.analyzedEdges == 0)
+      assert(d.traversal.nodeCount == 0)
+      assert(d.traversal.edgeCount == 0)
+      assert(d.result.nodeCount == 0)
+      assert(d.result.edgeCount == 0)
+      assert(d.traversal.layers.isEmpty)
+      assert(d.result.layers.isEmpty)
     }
   }
 }

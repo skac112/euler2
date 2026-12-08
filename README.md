@@ -41,11 +41,13 @@ use cases, `cats.Id` is enough.
 - Cross-compilation for JVM / Scala.js.
 - Layered graph traversal from a start node.
 - Focus flowing through edges with a configurable `focusDecay`.
+- Configurable focus division factor (`focusDivisionFactor`) for outgoing edges.
 - `layerCutOff` and `focusCutOff` thresholds.
 - Support for edges within the same layer.
 - Consistency-preserving pruning: every remaining node must stay reachable from
   the start node.
-- Global focus renormalization in the result graph.
+- Optional pruning skip (`skipPruning`).
+- Optional diagnostic statistics (`debugInfo`) for traversal and result graphs.
 
 ## Requirements
 
@@ -203,33 +205,50 @@ Traversal proceeds in layers from the start node:
   `direction`,
 - every node belongs to at most one layer.
 
-The focus assigned to a layer is determined recursively:
+Focus is computed directly; there is no layer or global normalization.
+
+For an analyzed node with `N` considered outgoing edges leading to the next or
+the same layer:
 
 ```text
-T(0) = 1
-T(d) = T(d-1) * (1 - focusDecay)
+focus(edge) = (focus(node) * weight(edge) * (1 - focusDecay))
+              / (N ^ focusDivisionFactor)
 ```
 
-Edges of layer `d` are normalized so that their focus sums to `T(d)`, while nodes
-of layer `d+1` are normalized so that their focus sums to `T(d+1)`.
+The focus of a node in the next layer is:
+
+```text
+focus(node) = weight(node) * sum(focus of incident layer edges)
+```
+
+Edges connecting nodes within the same layer are included as edges of that
+layer. They do not create new nodes and receive a single deterministic
+contribution from one endpoint (the endpoint with the smaller identifier when
+both are considered).
 
 `TraverseOptions` parameters:
 
 | Field | Default | Meaning |
 | --- | --- | --- |
-| `focusDecay` | `0.5` | Rate at which focus decays between layers |
+| `focusDecay` | `0.5` | Decay applied to each edge as `1 - focusDecay` |
 | `layerCutOff` | `0.2` | Elimination threshold during traversal |
 | `focusCutOff` | `0.3` | Elimination threshold during final pruning |
 | `direction` | `BIDIRECT` | Direction in which edges are followed |
+| `maxAnalyzedNodes` | `1000` | Maximum number of expanded nodes during traversal; `0` or negative disables the limit |
+| `focusDivisionFactor` | `1.0` | Exponent for the number of considered edges in the divisor; range `[0, 1]` |
+| `addDebugInfo` | `false` | Enables diagnostic statistics in `FocusGraph.debugInfo` |
+| `skipPruning` | `false` | Skips the pruning stage; `focusCutOff` is ignored |
 
-Edges connecting nodes within the same layer are included as edges of that
-layer. They do not create new nodes, but they do receive their own focus.
+When `addDebugInfo` is enabled, `FocusGraph.debugInfo` is `Some(DebugInfo(...))`
+with analyzed node/edge counts, node and edge counts of both graphs, weight
+statistics, and per-layer focus statistics for both the traversal graph and the
+result graph. Otherwise it is `None`.
 
 Pruning proceeds from the deepest layer downwards. For every remaining node, a
 path-union structure toward the start node is maintained. An element is removed
-only when no remaining node loses its connection to the start. After pruning, a
-global renormalization is applied to the focus of all nodes except the start node
-and of all edges.
+only when no remaining node loses its connection to the start. Focus values of
+the remaining elements are not renormalized. Pruning can be disabled with
+`skipPruning = true`.
 
 ## Project Structure
 
@@ -258,12 +277,14 @@ sbt eulerJS/test
 The focus traversal tests cover, among other things:
 
 - layers and `depth`,
-- focus normalization and `focusDecay`,
+- the focus formula and `focusDecay`,
+- `focusDivisionFactor` and its validation,
 - `FORWARD`, `BACKWARD`, and `BIDIRECT` directions,
 - edges within the same layer,
 - `layerCutOff` for nodes and edges,
-- consistency-preserving pruning,
-- global renormalization,
+- `maxAnalyzedNodes` and partial layers,
+- consistency-preserving pruning and `skipPruning`,
+- debugInfo counters, counts, weights, and layers,
 - designators and `edges` queries.
 
 ## OpenSpec

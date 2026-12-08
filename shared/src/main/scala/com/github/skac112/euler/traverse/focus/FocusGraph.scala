@@ -12,17 +12,59 @@ object FocusGraph {
   case class FocusNodeData[N, NI, M[_]](focus: Double, baseNode: NodeDesignator[N, NI], depth: Int)
   case class FocusEdgeData[NI, E, EI, M[_]](focus: Double, baseEdge: EdgeDesignator[E, EI, NI], depth: Int)
 
+  case class LayerDebugInfo(
+    depth: Int,
+    nodeCount: Int,
+    edgeCount: Int,
+    nodeFocusSum: Double,
+    nodeFocusMin: Double,
+    nodeFocusMax: Double,
+    nodeFocusAverage: Double,
+    nodeFocusVariance: Double,
+    edgeFocusSum: Double,
+    edgeFocusMin: Double,
+    edgeFocusMax: Double,
+    edgeFocusAverage: Double,
+    edgeFocusVariance: Double)
+
+  case class GraphDebugInfo(
+    nodeCount: Int,
+    edgeCount: Int,
+    nodeWeightMin: Double,
+    nodeWeightMax: Double,
+    nodeWeightAverage: Double,
+    nodeWeightVariance: Double,
+    edgeWeightMin: Double,
+    edgeWeightMax: Double,
+    edgeWeightAverage: Double,
+    edgeWeightVariance: Double,
+    layers: Vector[LayerDebugInfo])
+
+  case class DebugInfo(
+    analyzedNodes: Int,
+    analyzedEdges: Int,
+    traversal: GraphDebugInfo,
+    result: GraphDebugInfo)
+
   case class TraverseOptions(
     focusDecay: Double,
     layerCutOff: Double,
     focusCutOff: Double,
-    direction: Direction = Direction.BIDIRECT)
+    direction: Direction = Direction.BIDIRECT,
+    maxAnalyzedNodes: Int = 1000,
+    focusDivisionFactor: Double = 1.0,
+    addDebugInfo: Boolean = false,
+    skipPruning: Boolean = false)
 
   val defaultTraverseOptions: TraverseOptions = TraverseOptions(
     focusDecay = 0.5,
     layerCutOff = 0.2,
     focusCutOff = 0.3,
-    direction = Direction.BIDIRECT)
+    direction = Direction.BIDIRECT,
+    maxAnalyzedNodes = 1000,
+    focusDivisionFactor = 1.0,
+    addDebugInfo = false,
+    skipPruning = false)
 
   private type RefinedWeightedGraphView[N, NI, E, EI, M[_]] =
     WeightedGraphView[N, E, M] { type NodeId = NI; type EdgeId = EI }
@@ -33,14 +75,17 @@ object FocusGraph {
 
   private case class TraversalResult[NI, N, EI, E](
     nodes: VectorMap[NI, TraversalNode[NI, N]],
-    edges: VectorMap[EI, TraversalEdge[EI, E, NI]])
+    edges: VectorMap[EI, TraversalEdge[EI, E, NI]],
+    analyzedNodes: Int,
+    analyzedEdges: Int)
 
   private case class TraversalState[NI, N, EI, E](
     nodes: VectorMap[NI, TraversalNode[NI, N]],
     edges: VectorMap[EI, TraversalEdge[EI, E, NI]],
     depth: Map[NI, Int],
     layer: Vector[TraversalNode[NI, N]],
-    layerTotal: Double)
+    analyzedNodes: Int,
+    analyzedEdgeIds: Set[EI])
 
   private def validateOptions(options: TraverseOptions): Unit = {
     if (options.focusDecay.isNaN || options.focusDecay < 0.0 || options.focusDecay >= 1.0)
@@ -49,15 +94,19 @@ object FocusGraph {
       throw new IllegalArgumentException("layerCutOff must be finite and non-negative")
     if (options.focusCutOff.isNaN || options.focusCutOff.isInfinity || options.focusCutOff < 0.0)
       throw new IllegalArgumentException("focusCutOff must be finite and non-negative")
+    if (options.focusDivisionFactor.isNaN || options.focusDivisionFactor < 0.0 || options.focusDivisionFactor > 1.0)
+      throw new IllegalArgumentException("focusDivisionFactor must be in [0, 1]")
   }
 
   private def emptyFocusGraph[N, NI, E, EI, M[_]](
-    baseGraphView: RefinedWeightedGraphView[N, NI, E, EI, M]
+    baseGraphView: RefinedWeightedGraphView[N, NI, E, EI, M],
+    debugInfo: Option[DebugInfo] = None
   )(using monad: Monad[M]): FocusGraph[N, NI, E, EI, M] = {
     FocusGraph(
       baseGraphView,
       VectorMap.empty[String, NodeInfo[String, FocusNodeData[N, NI, M]]],
-      VectorMap.empty[String, EdgeInfo[String, FocusEdgeData[NI, E, EI, M], String]])
+      VectorMap.empty[String, EdgeInfo[String, FocusEdgeData[NI, E, EI, M], String]],
+      debugInfo)
   }
 
   def traverse[N, NI, E, EI, M[_]](
@@ -71,11 +120,20 @@ object FocusGraph {
       case _ => baseGraphView.node(startNode)
     }
     startInfoM.flatMap {
-      case None => monad.pure(emptyFocusGraph(baseGraphView))
+      case None =>
+        val debug = if (options.addDebugInfo) Some(emptyDebugInfo) else None
+        monad.pure(emptyFocusGraph(baseGraphView, debug))
       case Some(startInfo) =>
-        runTraversal(baseGraphView, startInfo, options).map { result =>
-          val (aliveNodes, aliveEdges) = prune(result, startInfo.id, options)
-          buildFocusGraph(baseGraphView, result, aliveNodes, aliveEdges, startInfo.id, options)
+        runTraversal(baseGraphView, startInfo, options).flatMap { result =>
+          val (aliveNodes, aliveEdges) =
+            if (options.skipPruning) (mutable.Set.from(result.nodes.keys), mutable.Set.from(result.edges.keys))
+            else prune(result, startInfo.id, options)
+          val debugM: M[Option[DebugInfo]] =
+            if (options.addDebugInfo) buildDebugInfo(baseGraphView, result, aliveNodes, aliveEdges, options).map(Some(_))
+            else monad.pure(None)
+          debugM.map { debug =>
+            buildFocusGraph(baseGraphView, result, aliveNodes, aliveEdges, startInfo.id, options, debug)
+          }
         }
     }
   }
@@ -91,10 +149,15 @@ object FocusGraph {
       VectorMap.empty[EI, TraversalEdge[EI, E, NI]],
       Map(startInfo.id -> 0),
       Vector(startNode),
-      1.0)
+      0,
+      Set.empty[EI])
+    def result(state: TraversalState[NI, N, EI, E]): TraversalResult[NI, N, EI, E] =
+      TraversalResult(state.nodes, state.edges, state.analyzedNodes, state.analyzedEdgeIds.size)
     def loop(state: TraversalState[NI, N, EI, E]): M[TraversalResult[NI, N, EI, E]] = {
-      if (state.layer.isEmpty) monad.pure(TraversalResult(state.nodes, state.edges))
-      else processLayer(baseGraphView, options, state).flatMap(loop)
+      if (state.layer.isEmpty) monad.pure(result(state))
+      else processLayer(baseGraphView, options, state).flatMap { case (next, stop) =>
+        if (stop) monad.pure(result(next)) else loop(next)
+      }
     }
     loop(initial)
   }
@@ -103,13 +166,19 @@ object FocusGraph {
     baseGraphView: RefinedWeightedGraphView[N, NI, E, EI, M],
     options: TraverseOptions,
     state: TraversalState[NI, N, EI, E]
-  )(using monad: Monad[M]): M[TraversalState[NI, N, EI, E]] = {
+  )(using monad: Monad[M]): M[(TraversalState[NI, N, EI, E], Boolean)] = {
     val current = state.layer.sortBy(_.info.id.toString)
+    val limit = options.maxAnalyzedNodes
+    val remaining = if (limit <= 0) Int.MaxValue else math.max(0, limit - state.analyzedNodes)
+    val toAnalyze = current.take(remaining)
     val edgesM: M[Vector[(TraversalNode[NI, N], Vector[EdgeInfo[EI, E, NI]])]] =
-      current.toVector.traverse { tn =>
+      toAnalyze.toVector.traverse { tn =>
         baseGraphView.edges(tn.info, options.direction).map(es => tn -> es.toVector.sortBy(_.id.toString))
       }
     edgesM.flatMap { perNode =>
+      val inspectedEdgeIds: Set[EI] =
+        if (options.addDebugInfo) perNode.flatMap { case (_, es) => es.map(_.id) }.toSet
+        else Set.empty[EI]
       val localDepth = mutable.Map.empty[NI, Int]
       localDepth ++= state.depth
       val occurrences = mutable.ArrayBuffer.empty[(EdgeInfo[EI, E, NI], TraversalNode[NI, N], NI, Boolean)]
@@ -155,67 +224,76 @@ object FocusGraph {
         nodeWeights <- infos.traverse { case (id, ni) => baseGraphView.getNodeWeight(ni).map(id -> _) }.map(_.toMap)
       } yield (edgeWeights, infos.toMap, nodeWeights)
       dataM.map { case (edgeWeights, infoMap, nodeWeights) =>
-        finishLayer(state, current, occurrences.toVector, discoveredIds, edgeInfoById, edgeWeights, infoMap, nodeWeights, options)
+        val nextState = finishLayer(
+          state,
+          state.layer.head.depth,
+          occurrences.toVector,
+          discoveredIds,
+          edgeInfoById,
+          edgeWeights,
+          infoMap,
+          nodeWeights,
+          options,
+          toAnalyze.size,
+          state.analyzedEdgeIds ++ inspectedEdgeIds)
+        val exhausted = limit > 0 && state.analyzedNodes + toAnalyze.size >= limit
+        (nextState, exhausted)
       }
     }
   }
 
   private def finishLayer[NI, N, E, EI](
     state: TraversalState[NI, N, EI, E],
-    current: Vector[TraversalNode[NI, N]],
+    layerDepth: Int,
     occurrences: Vector[(EdgeInfo[EI, E, NI], TraversalNode[NI, N], NI, Boolean)],
     discoveredIds: Vector[NI],
     edgeInfoById: Map[EI, EdgeInfo[EI, E, NI]],
     edgeWeights: Map[EI, Double],
     infoMap: Map[NI, NodeInfo[NI, N]],
     nodeWeights: Map[NI, Double],
-    options: TraverseOptions): TraversalState[NI, N, EI, E] = {
-    val d = current.head.depth
+    options: TraverseOptions,
+    analyzedIncrement: Int,
+    analyzedEdgeIds: Set[EI]): TraversalState[NI, N, EI, E] = {
+    val d = layerDepth
     val validOccurrences = occurrences.filter(o => state.nodes.contains(o._3) || infoMap.contains(o._3))
-    val prelimEdges = mutable.LinkedHashMap.empty[EI, Double]
+    val consideredCounts = validOccurrences.groupBy(_._2.info.id).view.mapValues(_.size).toMap
+    val byEdge = validOccurrences.groupBy(_._1.id)
+    val edgeFocus = mutable.LinkedHashMap.empty[EI, Double]
     val edgeSameLayer = mutable.Map.empty[EI, Boolean]
     val edgeTargetNext = mutable.Map.empty[EI, NI]
-    validOccurrences.foreach { case (e, src, tgt, same) =>
-      edgeSameLayer(e.id) = same
-      if (!same) edgeTargetNext(e.id) = tgt
-      prelimEdges.update(e.id, prelimEdges.getOrElse(e.id, 0.0) + edgeWeights.getOrElse(e.id, 0.0) * src.focus)
+    byEdge.toVector.sortBy { case (eid, _) => eid.toString }.foreach { case (eid, occs) =>
+      val same = occs.head._4
+      val chosen = occs.minBy(_._2.info.id.toString)
+      val (e, src, tgt, _) = chosen
+      val count = consideredCounts.getOrElse(src.info.id, 0)
+      val divisor = if (count > 0) math.pow(count.toDouble, options.focusDivisionFactor) else 1.0
+      val focus = src.focus * edgeWeights.getOrElse(eid, 0.0) * (1.0 - options.focusDecay) / divisor
+      edgeFocus(eid) = focus
+      edgeSameLayer(eid) = same
+      if (!same) edgeTargetNext(eid) = tgt
     }
-    val prelimNodeSum = mutable.Map.empty[NI, Double].withDefaultValue(0.0)
-    prelimEdges.foreach { case (eid, p) =>
+    val nodeSum = mutable.Map.empty[NI, Double].withDefaultValue(0.0)
+    edgeFocus.foreach { case (eid, f) =>
       if (!edgeSameLayer.getOrElse(eid, false)) {
-        edgeTargetNext.get(eid).foreach(v => prelimNodeSum(v) = prelimNodeSum(v) + p)
+        edgeTargetNext.get(eid).foreach(v => nodeSum(v) = nodeSum(v) + f)
       }
     }
-    val prelimNode = prelimNodeSum.map { case (id, s) => id -> s * nodeWeights.getOrElse(id, 0.0) }.toMap
+    val nodeFocus = nodeSum.map { case (id, s) => id -> s * nodeWeights.getOrElse(id, 0.0) }.toMap
 
-    val Td = state.layerTotal
-    val Tnext = Td * (1.0 - options.focusDecay)
-    val edgeSum = prelimEdges.values.sum
-    val normEdges: Map[EI, Double] =
-      if (edgeSum > 0.0) prelimEdges.view.mapValues(p => p * Td / edgeSum).toMap
-      else prelimEdges.keys.map(_ -> 0.0).toMap
-    val nodeSum = prelimNode.values.sum
-    val normNodes: Map[NI, Double] =
-      if (nodeSum > 0.0) prelimNode.view.mapValues(p => p * Tnext / nodeSum).toMap
-      else prelimNode.keys.map(_ -> 0.0).toMap
-
-    val keptNodeIds = discoveredIds.filter(id => normNodes.getOrElse(id, 0.0) >= options.layerCutOff)
-    val keptNodeSum = keptNodeIds.map(id => normNodes.getOrElse(id, 0.0)).sum
-    val finalNodeFocus: Map[NI, Double] =
-      if (keptNodeSum > 0.0) keptNodeIds.map(id => id -> normNodes.getOrElse(id, 0.0) * Tnext / keptNodeSum).toMap
-      else keptNodeIds.map(_ -> 0.0).toMap
+    val keptNodeIds = discoveredIds.filter(id => nodeFocus.getOrElse(id, 0.0) >= options.layerCutOff)
+    val finalNodeFocus: Map[NI, Double] = keptNodeIds.map(id => id -> nodeFocus.getOrElse(id, 0.0)).toMap
 
     val keptNext = keptNodeIds.toSet
     val crossCount = mutable.Map.empty[NI, Int].withDefaultValue(0)
-    prelimEdges.keys.foreach { eid =>
+    edgeFocus.keys.foreach { eid =>
       if (!edgeSameLayer.getOrElse(eid, false)) {
         edgeTargetNext.get(eid).filter(keptNext.contains).foreach(v => crossCount(v) = crossCount(v) + 1)
       }
     }
-    val sortedEdgeIds = prelimEdges.keys.toVector.sortBy(eid => (normEdges.getOrElse(eid, 0.0), eid.toString))
+    val sortedEdgeIds = edgeFocus.keys.toVector.sortBy(eid => (edgeFocus.getOrElse(eid, 0.0), eid.toString))
     val keptEdgeIds = mutable.LinkedHashSet.empty[EI]
     sortedEdgeIds.foreach { eid =>
-      val f = normEdges.getOrElse(eid, 0.0)
+      val f = edgeFocus.getOrElse(eid, 0.0)
       if (edgeSameLayer.getOrElse(eid, false)) {
         if (f >= options.layerCutOff) keptEdgeIds += eid
       } else {
@@ -228,10 +306,7 @@ object FocusGraph {
         }
       }
     }
-    val keptEdgeSum = keptEdgeIds.toVector.map(eid => normEdges.getOrElse(eid, 0.0)).sum
-    val finalEdgeFocus: Map[EI, Double] =
-      if (keptEdgeSum > 0.0) keptEdgeIds.toVector.map(eid => eid -> normEdges.getOrElse(eid, 0.0) * Td / keptEdgeSum).toMap
-      else keptEdgeIds.toVector.map(_ -> 0.0).toMap
+    val finalEdgeFocus: Map[EI, Double] = keptEdgeIds.toVector.map(eid => eid -> edgeFocus.getOrElse(eid, 0.0)).toMap
 
     val nextLayerNodes = keptNodeIds.sortBy(_.toString).map { id =>
       TraversalNode(infoMap(id), finalNodeFocus.getOrElse(id, 0.0), d + 1)
@@ -244,7 +319,8 @@ object FocusGraph {
       state.edges ++ keptEdges,
       state.depth ++ nextLayerNodes.map(tn => tn.info.id -> tn.depth),
       nextLayerNodes,
-      Tnext)
+      state.analyzedNodes + analyzedIncrement,
+      analyzedEdgeIds)
   }
 
   private def prune[NI, N, E, EI](
@@ -584,31 +660,110 @@ object FocusGraph {
     (aliveNodes, aliveEdges)
   }
 
+  private def stats(values: Vector[Double]): (Double, Double, Double, Double) = {
+    if (values.isEmpty) (0.0, 0.0, 0.0, 0.0)
+    else {
+      val min = values.min
+      val max = values.max
+      val mean = values.sum / values.size.toDouble
+      val variance = values.map(v => (v - mean) * (v - mean)).sum / values.size.toDouble
+      (min, max, mean, variance)
+    }
+  }
+
+  private def layerInfo(
+    depth: Int,
+    nodeFocuses: Vector[Double],
+    edgeFocuses: Vector[Double]): LayerDebugInfo = {
+    val n = stats(nodeFocuses)
+    val e = stats(edgeFocuses)
+    LayerDebugInfo(
+      depth = depth,
+      nodeCount = nodeFocuses.size,
+      edgeCount = edgeFocuses.size,
+      nodeFocusSum = nodeFocuses.sum,
+      nodeFocusMin = n._1,
+      nodeFocusMax = n._2,
+      nodeFocusAverage = n._3,
+      nodeFocusVariance = n._4,
+      edgeFocusSum = edgeFocuses.sum,
+      edgeFocusMin = e._1,
+      edgeFocusMax = e._2,
+      edgeFocusAverage = e._3,
+      edgeFocusVariance = e._4)
+  }
+
+  private def graphInfo(
+    nodeWeights: Vector[Double],
+    edgeWeights: Vector[Double],
+    layers: Vector[LayerDebugInfo]): GraphDebugInfo = {
+    val n = stats(nodeWeights)
+    val e = stats(edgeWeights)
+    GraphDebugInfo(nodeWeights.size, edgeWeights.size, n._1, n._2, n._3, n._4, e._1, e._2, e._3, e._4, layers)
+  }
+
+  private def emptyGraphInfo: GraphDebugInfo = graphInfo(Vector.empty, Vector.empty, Vector.empty)
+
+  private def emptyDebugInfo: DebugInfo = DebugInfo(0, 0, emptyGraphInfo, emptyGraphInfo)
+
+  private def buildDebugInfo[N, NI, E, EI, M[_]](
+    baseGraphView: RefinedWeightedGraphView[N, NI, E, EI, M],
+    result: TraversalResult[NI, N, EI, E],
+    aliveNodes: mutable.Set[NI],
+    aliveEdges: mutable.Set[EI],
+    options: TraverseOptions
+  )(using monad: Monad[M]): M[DebugInfo] = {
+    val traversalNodeIds = result.nodes.toVector.map(_._1)
+    val traversalEdgeIds = result.edges.toVector.map(_._1)
+    val weightsM: M[(Map[NI, Double], Map[EI, Double])] = for {
+      nodeWeights <- traversalNodeIds.traverse(id => baseGraphView.getNodeWeight(result.nodes(id).info).map(id -> _)).map(_.toMap)
+      edgeWeights <- traversalEdgeIds.traverse(id => baseGraphView.getEdgeWeight(result.edges(id).info).map(id -> _)).map(_.toMap)
+    } yield (nodeWeights, edgeWeights)
+    weightsM.map { case (nodeWeights, edgeWeights) =>
+      val traversalMaxDepth = if (result.nodes.isEmpty) 0 else result.nodes.values.map(_.depth).max
+      val traversalLayers = (0 to traversalMaxDepth).toVector.map { depth =>
+        val layerNodes = result.nodes.toVector.filter { case (_, tn) => tn.depth == depth }.sortBy { case (id, _) => id.toString }
+        val layerEdges = result.edges.toVector.filter { case (_, te) => te.depth == depth }.sortBy { case (id, _) => id.toString }
+        layerInfo(
+          depth,
+          layerNodes.map { case (_, tn) => tn.focus },
+          layerEdges.map { case (_, te) => te.focus })
+      }
+      val traversalInfo = graphInfo(
+        traversalNodeIds.map(id => nodeWeights.getOrElse(id, 0.0)),
+        traversalEdgeIds.map(id => edgeWeights.getOrElse(id, 0.0)),
+        traversalLayers)
+
+      val resultNodeIds = aliveNodes.toVector.sortBy(_.toString)
+      val resultEdgeIds = aliveEdges.toVector.sortBy(_.toString)
+      val resultMaxDepth = if (resultNodeIds.isEmpty) 0 else resultNodeIds.map(id => result.nodes(id).depth).max
+      val resultLayers = (0 to resultMaxDepth).toVector.map { depth =>
+        val layerNodeIds = resultNodeIds.filter(id => result.nodes(id).depth == depth)
+        val layerEdgeIds = resultEdgeIds.filter(id => result.edges(id).depth == depth)
+        layerInfo(
+          depth,
+          layerNodeIds.map(id => result.nodes(id).focus),
+          layerEdgeIds.map(id => result.edges(id).focus))
+      }
+      val resultInfo = graphInfo(
+        resultNodeIds.map(id => nodeWeights.getOrElse(id, 0.0)),
+        resultEdgeIds.map(id => edgeWeights.getOrElse(id, 0.0)),
+        resultLayers)
+      DebugInfo(result.analyzedNodes, result.analyzedEdges, traversalInfo, resultInfo)
+    }
+  }
+
   private def buildFocusGraph[N, NI, E, EI, M[_]](
     baseGraphView: RefinedWeightedGraphView[N, NI, E, EI, M],
     result: TraversalResult[NI, N, EI, E],
     aliveNodes: mutable.Set[NI],
     aliveEdges: mutable.Set[EI],
     startId: NI,
-    options: TraverseOptions
+    options: TraverseOptions,
+    debugInfo: Option[DebugInfo] = None
   )(using monad: Monad[M]): FocusGraph[N, NI, E, EI, M] = {
-    val maxDepth = if (aliveNodes.isEmpty) 0 else aliveNodes.map(id => result.nodes(id).depth).max
-    val decay = 1.0 - options.focusDecay
-    var layerFocus = 1.0
-    var globalTotal = 0.0
-    var d = 1
-    while (d <= maxDepth) {
-      layerFocus *= decay
-      globalTotal += layerFocus
-      d += 1
-    }
-    val currentTotal =
-      aliveNodes.toVector.filter(_ != startId).map(id => result.nodes(id).focus).sum +
-        aliveEdges.toVector.map(e => result.edges(e).focus).sum
-    val scale = if (currentTotal > 0.0) globalTotal / currentTotal else 1.0
-
-    def nodeFocus(id: NI): Double = if (id == startId) 1.0 else result.nodes(id).focus * scale
-    def edgeFocus(id: EI): Double = result.edges(id).focus * scale
+    def nodeFocus(id: NI): Double = result.nodes(id).focus
+    def edgeFocus(id: EI): Double = result.edges(id).focus
 
     val aliveNodeIds = aliveNodes.toVector.sortBy(_.toString)
     val usedNodeIds = mutable.Set.empty[String]
@@ -654,7 +809,7 @@ object FocusGraph {
         eid -> EdgeInfo[String, FocusEdgeData[NI, E, EI, M], String](eid, data, src, dst)
       }
     }
-    FocusGraph(baseGraphView, VectorMap.from(nodeInfos), VectorMap.from(edgeInfos))
+    FocusGraph(baseGraphView, VectorMap.from(nodeInfos), VectorMap.from(edgeInfos), debugInfo)
   }
 }
 
@@ -666,7 +821,8 @@ case class FocusGraph[N, NI, E, EI, M[_]](
     type EdgeId = EI
   },
   nodes: VectorMap[String, NodeInfo[String, FocusNodeData[N, NI, M]]],
-  edges: VectorMap[String, EdgeInfo[String, FocusEdgeData[NI, E, EI, M], String]]
+  edges: VectorMap[String, EdgeInfo[String, FocusEdgeData[NI, E, EI, M], String]],
+  debugInfo: Option[DebugInfo] = None
 )(using val monad: Monad[M])
   extends Graph[FocusNodeData[N, NI, M], FocusEdgeData[NI, E, EI, M], M]
   with WeightedGraphView[FocusNodeData[N, NI, M], FocusEdgeData[NI, E, EI, M], M] {
