@@ -16,6 +16,7 @@ The project is cross-compiled for JVM and Scala.js.
 - [Project Structure](#project-structure)
 - [Tests](#tests)
 - [OpenSpec](#openspec)
+- [Publishing to Maven Central](#publishing-to-maven-central)
 - [Status](#status)
 - [License](#license)
 
@@ -305,6 +306,86 @@ Once implementation is complete, the change can be archived:
 ```bash
 openspec archive focus-graph-traverse
 ```
+
+## Publishing to Maven Central
+
+The build is configured for the Sonatype Central Portal
+(<https://central.sonatype.com/>) using sbt's native Sonatype support and
+`sbt-pgp`. The current release version is `2.2.0`.
+
+Published artifacts:
+
+- `io.github.skac112:euler_3:2.2.0` — JVM
+- `io.github.skac112:euler_sjs1_3:2.2.0` — Scala.js
+
+### One-time setup
+
+1. Sign in to <https://central.sonatype.com/> and sign in with the GitHub account `skac112`; this associates the namespace
+   `io.github.skac112`.
+2. Create a GPG key (if needed) and publish its public part:
+
+   ```bash
+   gpg --gen-key
+   gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>
+   ```
+
+3. Generate a Central Portal user token and store the credentials outside the
+   repository, for example in `~/.sbt/sonatype_central_credentials`:
+
+   ```text
+   host=central.sonatype.com
+   user=<token-username>
+   password=<token-password>
+   ```
+
+   Then create `~/.sbt/1.0/credentials.sbt`:
+
+   ```scala
+   credentials += Credentials(Path.userHome / ".sbt" / "sonatype_central_credentials")
+   ```
+
+   Alternatively, set `SONATYPE_USERNAME` and `SONATYPE_PASSWORD` environment
+   variables. Never commit credentials or private keys.
+
+4. Point `sbt-pgp` at the signing key, for example in `~/.sbt/1.0/pgp.sbt`:
+
+   ```scala
+   usePgpKeyHex("<KEY_ID>")
+   ```
+
+### Release
+
+Stage and sign the artifacts locally:
+
+```bash
+sbt +publishSigned
+```
+
+This creates a signed bundle in `target/sona-staging` and does not upload
+anything. Upload it to the Central Portal:
+
+```bash
+# Upload for manual review and publish from the portal
+sbt sonaUpload
+
+# Or upload and release automatically
+sbt sonaRelease
+```
+
+`sbt +publishSigned` runs both cross-project modules and produces the JVM and
+Scala.js artifacts. To bump the release, update `version` in `build.sbt` before
+publishing.
+
+### Snapshots
+
+For a snapshot build, set a `-SNAPSHOT` version:
+
+```scala
+ThisBuild / version := "2.2.1-SNAPSHOT"
+```
+
+`publishSigned` then uploads to the Central snapshots repository. Snapshot
+publishing must be enabled for the namespace in the Central Portal.
 
 ## Status
 
